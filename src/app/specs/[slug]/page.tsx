@@ -20,7 +20,7 @@ import { deviceOptions } from "@/lib/options";
 import { DeviceRow, StatusBadge } from "@/components/DeviceCard";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CompareTool } from "@/components/CompareTool";
-import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
+import { LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 // Every path is prerendered at build time; opt out of dev-only instant-navigation checks.
@@ -125,7 +125,7 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">{name} specs</h1>
           <p className="mt-3 text-muted max-w-2xl">{d.summary}</p>
-          <dl className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+          <dl className="mt-5 grid grid-cols-2 2xl:grid-cols-4 gap-3 text-sm">
             {[
               ["Display", d.highlights.display],
               ["Chip", d.highlights.chip],
@@ -248,7 +248,7 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
           </Panel>
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-14">
+        <aside className="space-y-6 lg:self-stretch">
           <RectangleAd className="my-0" />
           {articles.length > 0 && (
             <Panel>
@@ -266,6 +266,7 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
               </div>
             </Panel>
           )}
+          <SkyscraperAd />
         </aside>
       </div>
 

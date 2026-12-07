@@ -11,7 +11,7 @@ import { Phone3D } from "@/components/Phone3D";
 import { HeroDevice } from "@/components/HeroDevice";
 import { IPhoneDuo3D } from "@/components/IPhoneDuo3D";
 import { Icons, Kicker, Panel, SectionTitle } from "@/components/Cover";
-import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
+import { LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 export default function Home() {
@@ -145,7 +145,7 @@ export default function Home() {
         </div>
 
         {/* Sidebar */}
-        <aside className="space-y-6 lg:sticky lg:top-14">
+        <aside className="space-y-6 lg:self-stretch">
           <Panel>
             <SectionTitle icon={Icons.fire} href="/compare">Trending now</SectionTitle>
             <ol className="space-y-3">
@@ -185,6 +185,7 @@ export default function Home() {
           </Panel>
 
           <RectangleAd className="my-0" />
+          <SkyscraperAd short />
         </aside>
       </div>
 

@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { adsConfig } from "@/config/ads";
 
 /**
  * Adsterra "Native Banner". Its code looks like:
  *   <script async data-cfasync="false" src="https://.../<id>/invoke.js"></script>
  *   <div id="container-<id>"></div>
- * Put the script URL in NEXT_PUBLIC_ADSTERRA_NATIVE_SRC and the div id in
- * NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER. Use it once per page.
+ * The script URL and div id are set in src/config/ads.ts. Use it once per page.
  */
-const src = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_SRC;
-const containerId = process.env.NEXT_PUBLIC_ADSTERRA_NATIVE_CONTAINER;
+const src = adsConfig.nativeSrc;
+const containerId = adsConfig.nativeContainer;
 const isDev = process.env.NODE_ENV !== "production";
 
 export function NativeAd() {

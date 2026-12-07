@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { adsConfig } from "@/config/ads";
 import { Inter, Poppins, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -37,7 +38,7 @@ export const viewport: Viewport = {
   ],
 };
 
-const socialBarSrc = process.env.NEXT_PUBLIC_ADSTERRA_SOCIALBAR_SRC;
+const socialBarSrc = adsConfig.socialBarSrc;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

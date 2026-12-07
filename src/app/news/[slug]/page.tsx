@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { DeviceRow } from "@/components/DeviceCard";
 import { ArticleRow } from "@/components/ArticleCard";
 import { Badge, Cover, Icons, Panel, SectionTitle } from "@/components/Cover";
-import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
+import { LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 // Every path is prerendered at build time; opt out of dev-only instant-navigation checks.
@@ -93,7 +93,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
           </div>
         </article>
 
-        <aside className="space-y-6 lg:sticky lg:top-14">
+        <aside className="space-y-6 lg:self-stretch">
           <RectangleAd className="my-0" />
           {devices.length > 0 && (
             <Panel>
@@ -107,6 +107,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
               <div className="divide-y divide-border">{more.map((m) => <ArticleRow key={m.slug} article={m} />)}</div>
             </Panel>
           )}
+          <SkyscraperAd short />
         </aside>
       </div>
 
