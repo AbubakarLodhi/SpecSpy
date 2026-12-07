@@ -7,7 +7,8 @@ import { PageHeader, Stats } from "@/components/PageHeader";
 import { PriceLine } from "@/components/DeviceCard";
 import { JsonLd } from "@/components/JsonLd";
 import { Cover } from "@/components/Cover";
-import { LeaderboardAd } from "@/components/ads/AdBanner";
+import { InContentAd, LeaderboardAd } from "@/components/ads/AdBanner";
+import { Fragment } from "react";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 // Every path is prerendered at build time; opt out of dev-only instant-navigation checks.
@@ -42,7 +43,13 @@ export default async function BestPage({ params }: PageProps<"/best/[slug]">) {
       {list.length ? (
         <ol className="space-y-4">
           {list.map((d, i) => (
-            <li key={d.slug} data-reveal="" className="lift hover-img rounded-lg bg-surface shadow-sm p-5">
+            <Fragment key={d.slug}>
+            {i > 0 && i % 3 === 0 && (
+              <li aria-hidden>
+                <InContentAd className="my-0" />
+              </li>
+            )}
+            <li data-reveal="" className="lift hover-img rounded-lg bg-surface shadow-sm p-5">
               <div className="flex gap-4">
                 <Cover brand={d.brand} category={d.category} image={d.image} className="shrink-0 w-24 h-24 sm:w-32 sm:h-24 rounded-md" iconClass="w-1/2 h-1/2" showBrand={false} sizes="160px" />
                 <div className="min-w-0">
@@ -62,6 +69,7 @@ export default async function BestPage({ params }: PageProps<"/best/[slug]">) {
                 </div>
               </div>
             </li>
+            </Fragment>
           ))}
         </ol>
       ) : (

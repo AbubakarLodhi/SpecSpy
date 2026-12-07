@@ -25,6 +25,21 @@
     window.atOptions = { key: k, format: "iframe", height: h, width: w, params: {} };
     document.write('<script data-cfasync="false" src="' + b + k + '"><\/script>');
   })();
+
+  // Tell the page whether an ad actually appeared, so empty slots can collapse
+  // instead of leaving blank space. Checks for up to 10 seconds.
+  (function () {
+    var tries = 0;
+    function report(filled) {
+      try { parent.postMessage({ type: "specspy-ad", filled: filled }, location.origin); } catch (e) {}
+    }
+    var timer = setInterval(function () {
+      tries++;
+      var el = document.body.querySelector("iframe, img, ins, a, video, canvas");
+      if (el) { clearInterval(timer); report(true); }
+      else if (tries >= 20) { clearInterval(timer); report(false); }
+    }, 500);
+  })();
 </script>
 </body>
 </html>

@@ -20,7 +20,7 @@ import { deviceOptions } from "@/lib/options";
 import { DeviceRow, StatusBadge } from "@/components/DeviceCard";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CompareTool } from "@/components/CompareTool";
-import { LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
+import { InContentAd, LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 // Every path is prerendered at build time; opt out of dev-only instant-navigation checks.
@@ -185,6 +185,8 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
             </div>
           </Panel>
 
+          <InContentAd className="my-0" />
+
           <div className="grid gap-4 sm:grid-cols-2" data-reveal="">
             <div className="rounded-lg bg-surface p-5 shadow-sm border-t-4 border-emerald-500">
               <h2 className="flex items-center gap-2 font-bold text-emerald-600">
@@ -231,6 +233,8 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
               </ul>
             )}
           </Panel>
+
+          <InContentAd className="my-0" />
 
           <Panel>
             <SectionTitle icon={Icons.star}>Frequently asked questions</SectionTitle>

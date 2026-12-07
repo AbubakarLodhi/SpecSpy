@@ -6,7 +6,8 @@ import { CompareTool } from "@/components/CompareTool";
 import { CompareCard } from "@/components/CompareCard";
 import { Icons, Panel, SectionTitle } from "@/components/Cover";
 import { PageHeader, Stats } from "@/components/PageHeader";
-import { LeaderboardAd } from "@/components/ads/AdBanner";
+import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
+import { NativeAd } from "@/components/ads/NativeAd";
 
 export const metadata: Metadata = {
   title: "Compare Phones, Laptops & Smartwatches Side by Side",
@@ -84,6 +85,8 @@ export default function CompareIndex() {
           </Panel>
         );
       })}
+      <RectangleAd />
+      <NativeAd />
     </div>
   );
 }

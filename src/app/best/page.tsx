@@ -3,7 +3,8 @@ import Link from "next/link";
 import { bestLists } from "@/lib/devices";
 import { Cover } from "@/components/Cover";
 import { PageHeader, Stats } from "@/components/PageHeader";
-import { LeaderboardAd } from "@/components/ads/AdBanner";
+import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
+import { NativeAd } from "@/components/ads/NativeAd";
 
 export const metadata: Metadata = {
   title: "Best Phones, Laptops & Smartwatches: Buying Guides",
@@ -49,6 +50,8 @@ export default function BestIndex() {
           );
         })}
       </div>
+      <RectangleAd />
+      <NativeAd />
     </div>
   );
 }

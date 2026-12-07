@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { adsConfig } from "@/config/ads";
 
 /**
  * Adsterra "Native Banner". Its code looks like:
- *   <script async data-cfasync="false" src="https://.../<id>/invoke.js"></script>
+ *   <script async data-cfasync="false" src="https://.../<id>"></script>
  *   <div id="container-<id>"></div>
  * The script URL and div id are set in src/config/ads.ts. Use it once per page.
+ * If no ad appears within 10 seconds, the block collapses so no empty space is left.
  */
 const src = adsConfig.nativeSrc;
 const containerId = adsConfig.nativeContainer;
@@ -15,6 +16,7 @@ const isDev = process.env.NODE_ENV !== "production";
 
 export function NativeAd() {
   const ref = useRef<HTMLDivElement>(null);
+  const [empty, setEmpty] = useState(false);
 
   useEffect(() => {
     if (!src || !containerId || !ref.current) return;
@@ -26,7 +28,13 @@ export function NativeAd() {
     script.dataset.cfasync = "false";
     script.src = src;
     holder.append(script, container);
-    return () => holder.replaceChildren();
+    const timer = window.setTimeout(() => {
+      if (!container.childElementCount) setEmpty(true);
+    }, 10000);
+    return () => {
+      window.clearTimeout(timer);
+      holder.replaceChildren();
+    };
   }, []);
 
   if (!src || !containerId) {
@@ -38,7 +46,7 @@ export function NativeAd() {
     );
   }
   return (
-    <aside className="my-8" aria-label="Sponsored">
+    <aside className={empty ? "hidden" : "my-8"} aria-label="Sponsored">
       <p className="text-[11px] uppercase tracking-wide text-muted mb-1">Sponsored</p>
       <div ref={ref} />
     </aside>

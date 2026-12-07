@@ -27,4 +27,13 @@ export const adsConfig = {
 
   /** Social Bar: the script src from its code. Empty = off. */
   socialBarSrc: env(process.env.NEXT_PUBLIC_ADSTERRA_SOCIALBAR_SRC, ""),
+
+  /**
+   * Other site-wide Adsterra scripts (Social Bar / Popunder codes), loaded on every page
+   * after it becomes interactive. Remove a line to switch that unit off.
+   */
+  siteScripts: [
+    "https://abscloud.org/1/9c78ad6e212206334280fab55473aa19",
+    "https://bauval.org/14/5e753ea8a3a45329a700e9936b5c63df",
+  ],
 };

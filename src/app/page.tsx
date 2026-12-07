@@ -11,7 +11,7 @@ import { Phone3D } from "@/components/Phone3D";
 import { HeroDevice } from "@/components/HeroDevice";
 import { IPhoneDuo3D } from "@/components/IPhoneDuo3D";
 import { Icons, Kicker, Panel, SectionTitle } from "@/components/Cover";
-import { LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
+import { InContentAd, LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 export default function Home() {
@@ -117,6 +117,8 @@ export default function Home() {
             )}
           </Panel>
 
+          <InContentAd className="my-0" />
+
           <Panel>
             <SectionTitle icon={Icons.compare} href="/compare">Popular comparisons</SectionTitle>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -125,6 +127,8 @@ export default function Home() {
               ))}
             </div>
           </Panel>
+
+          <InContentAd className="my-0" />
 
           {categories
             .filter((c) => c.id !== "phones")
@@ -204,6 +208,8 @@ export default function Home() {
           </div>
         </Panel>
       )}
+
+      <InContentAd className="my-0" />
 
       {/* ===== Buying guides ===== */}
       <Panel>

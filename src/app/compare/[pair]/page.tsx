@@ -18,7 +18,7 @@ import { PriceLine } from "@/components/DeviceCard";
 import { pkPrice } from "@/lib/price";
 import { deviceOptions } from "@/lib/options";
 import { CompareTool } from "@/components/CompareTool";
-import { LeaderboardAd } from "@/components/ads/AdBanner";
+import { InContentAd, LeaderboardAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 // Every path is prerendered at build time; opt out of dev-only instant-navigation checks.
@@ -102,6 +102,8 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
         </div>
       </section>
 
+      <InContentAd className="my-0" />
+
       {verdicts.length > 0 && (
         <Panel>
           <SectionTitle icon={Icons.bolt}>Quick verdict</SectionTitle>
@@ -165,6 +167,8 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
           </table>
         </div>
       </Panel>
+
+      <InContentAd className="my-0" />
 
       <div className="grid gap-4 sm:grid-cols-2" data-reveal="">
         {[a, b].map((d) => (

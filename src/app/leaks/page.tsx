@@ -7,7 +7,8 @@ import { DeviceCard } from "@/components/DeviceCard";
 import { Countdown } from "@/components/Countdown";
 import { Badge, Icons, Kicker, Panel, SectionTitle } from "@/components/Cover";
 import { PageHeader, Stats } from "@/components/PageHeader";
-import { LeaderboardAd } from "@/components/ads/AdBanner";
+import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
+import { NativeAd } from "@/components/ads/NativeAd";
 
 export const metadata: Metadata = {
   title: "Leaks, Rumors & Upcoming Launches",
@@ -80,6 +81,8 @@ export default function LeaksIndex() {
           {recent.map((d) => <DeviceCard key={d.slug} device={d} />)}
         </div>
       </Panel>
+      <RectangleAd />
+      <NativeAd />
     </div>
   );
 }
