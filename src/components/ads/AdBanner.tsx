@@ -4,7 +4,7 @@
  * Keys and the script address are set in src/config/ads.ts.
  * Adsterra's banner code loads `<script src="https://bauval.org/22/<key>">`.
  *
- * Each banner is rendered inside its own small iframe, because Adsterra's
+ * Each banner is rendered inside its own small iframe (public/ad-banner.html), because Adsterra's
  * banner code uses one global `atOptions` variable and breaks when two
  * different banners load on the same page.
  *
@@ -33,13 +33,12 @@ function Banner({ size, className = "" }: { size: Size; className?: string }) {
       </div>
     );
   }
-  const doc = `<!doctype html><html><head><style>html,body{margin:0;padding:0;overflow:hidden}</style></head><body>
-<script>atOptions={'key':'${key}','format':'iframe','height':${h},'width':${w},'params':{}};</script>
-<script data-cfasync="false" src="${scriptBase}${key}"></script></body></html>`;
+  // Served from our own domain (public/ad-banner.html) so Adsterra sees specspy.live as the site.
+  const src = `/ad-banner.html?${new URLSearchParams({ k: key, w: String(w), h: String(h), b: scriptBase })}`;
   return (
     <iframe
       title="Advertisement"
-      srcDoc={doc}
+      src={src}
       width={w}
       height={h}
       loading="lazy"

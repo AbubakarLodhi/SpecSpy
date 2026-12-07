@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Advertisement</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>
+</head>
+<body>
+<!--
+  Hosts one Adsterra banner on specspy.live itself, so the ad network sees the real site.
+  Loaded by src/components/ads/AdBanner.tsx as /ad-banner.html?k=<key>&w=<width>&h=<height>&b=<script base>.
+  Values are checked strictly before use so nothing else can be injected through the URL.
+-->
+<script>
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var k = p.get("k") || "";
+    var w = parseInt(p.get("w"), 10);
+    var h = parseInt(p.get("h"), 10);
+    var b = p.get("b") || "";
+    if (!/^[a-f0-9]{32}$/.test(k)) return;
+    if (!(w > 0 && w <= 1000 && h > 0 && h <= 1000)) return;
+    if (!/^https:\/\/[a-z0-9.-]+\/[0-9]+\/$/.test(b)) return;
+    window.atOptions = { key: k, format: "iframe", height: h, width: w, params: {} };
+    document.write('<script data-cfasync="false" src="' + b + k + '"><\/script>');
+  })();
+</script>
+</body>
+</html>
