@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CurrencySwitcher } from "./currency/CurrencySwitcher";
 import { allDevices, fullName } from "@/lib/devices";
 import { allArticles } from "@/lib/articles";
 import { leaks } from "@/data/leaks";
@@ -60,7 +61,7 @@ export function Header() {
 
       {/* Logo + search */}
       <div className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 h-16 flex items-center gap-4 sm:gap-8">
+        <div className="mx-auto max-w-7xl px-4 h-16 flex items-center gap-2.5 sm:gap-8">
           <Logo />
           <form action="/search" className="min-w-0 flex-1 max-w-xl flex" role="search">
             <input
@@ -78,6 +79,7 @@ export function Header() {
               <span className="hidden sm:inline">Search</span>
             </button>
           </form>
+          <CurrencySwitcher />
           <Link href="/compare" className="btn hidden md:inline-flex items-center gap-1.5 rounded-md bg-navy px-4 py-2 text-sm font-semibold text-white">
             Compare phones
           </Link>

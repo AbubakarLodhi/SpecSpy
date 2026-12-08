@@ -15,7 +15,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Cover, Icons, Panel, SectionTitle } from "@/components/Cover";
 import { Phone3D } from "@/components/Phone3D";
-import { pkPrice, publishedPrice } from "@/lib/price";
+import { pkPrice, priceInfo, publishedPrice } from "@/lib/price";
+import { LocalPriceRow, PriceStat } from "@/components/currency/Price";
 import { deviceOptions } from "@/lib/options";
 import { DeviceRow, StatusBadge } from "@/components/DeviceCard";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -131,15 +132,16 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
               ["Display", d.highlights.display],
               ["Chip", d.highlights.chip],
               ["Battery", d.highlights.battery],
-              pk
-                ? ["Price in Pakistan", pk.text]
-                : [d.priceUsd ? "Launch price" : "Release", d.priceUsd ? `$${d.priceUsd}` : formatDate(d.releaseDate)],
             ].map(([k, v]) => (
               <div key={k} className="rounded-md bg-chip/70 p-3 transition hover:bg-accent-soft">
                 <dt className="text-xs text-muted">{k}</dt>
                 <dd className="font-semibold mt-0.5">{v}</dd>
               </div>
             ))}
+            {/* Price follows the visitor's currency; falls back to the release date when no price is known. */}
+            <div className="rounded-md bg-chip/70 p-3 transition hover:bg-accent-soft">
+              <PriceStat info={priceInfo(d)} fallbackLabel="Release" fallbackValue={formatDate(d.releaseDate)} />
+            </div>
           </dl>
         </div>
       </header>
@@ -178,6 +180,11 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
                       <td className="px-4 py-2.5">${d.priceUsd}</td>
                     </tr>
                   )}
+                  <LocalPriceRow
+                    infos={[priceInfo(d)]}
+                    labelClass="w-36 sm:w-44 bg-chip/60 px-4 py-2.5 text-left font-semibold align-top"
+                    cellClass="px-4 py-2.5"
+                  />
                   {d.specs.map((g) => (
                     <SpecGroupRows key={g.title} title={g.title} rows={g.rows} />
                   ))}

@@ -71,7 +71,9 @@
   padding: 0.75em 1em;
   border-radius: 0.375rem;
 }
-.prose-article table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.prose-article table { display: block; width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.95rem; }
+.prose-article th, .prose-article td { white-space: nowrap; }
+.prose-article td:first-child, .prose-article th:first-child { white-space: normal; min-width: 7rem; }
 .prose-article th, .prose-article td { border: 1px solid var(--border); padding: 0.5em 0.75em; text-align: left; }
 
 /* =====================================================================

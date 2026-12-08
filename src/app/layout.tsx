@@ -10,6 +10,8 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Motion } from "@/components/Motion";
 import { site } from "@/lib/site";
+import { getRates } from "@/lib/rates";
+import { CurrencyProvider } from "@/components/currency/CurrencyProvider";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -50,12 +52,14 @@ const adOrigins = [
   ),
 ];
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const rates = await getRates();
   // Open connections to Adsterra's servers early so ads start faster.
   for (const origin of adOrigins) preconnect(origin);
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
+        <CurrencyProvider rates={rates}>
         <Header />
         <div className="mx-auto w-full max-w-7xl px-4">
           <LeaderboardAd className="mt-4 mb-0" eager />
@@ -87,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {adsConfig.siteScripts.map((src) => (
           <Script key={src} src={src} strategy="afterInteractive" data-cfasync="false" />
         ))}
+        </CurrencyProvider>
       </body>
     </html>
   );

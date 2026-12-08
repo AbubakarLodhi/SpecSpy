@@ -1,4 +1,5 @@
 import type { Device } from "@/data/types";
+import type { PriceInfo } from "./currency";
 
 /**
  * Pakistan rupee prices.
@@ -32,6 +33,8 @@ const fmt = (n: number) => `Rs ${n.toLocaleString("en-US")}`;
 export type PkPrice = {
   /** e.g. "Rs 390,999" or "≈ Rs 332,000" */
   text: string;
+  /** The rupee amount behind `text` */
+  amount: number;
   official: boolean;
   /** Short explanation shown in small print */
   note: string;
@@ -50,16 +53,26 @@ export function publishedPrice(d: Device): { price: number; currency: "PKR" | "U
   return null;
 }
 
+/** Serialisable price data for the client-side currency switcher. */
+export function priceInfo(d: Device): PriceInfo {
+  const pk = pkPrice(d);
+  return {
+    ...(pk ? { pkText: pk.text, pkAmount: pk.amount, pkOfficial: pk.official, pkNote: pk.note } : {}),
+    ...(d.priceUsd != null ? { usd: d.priceUsd } : {}),
+  };
+}
+
 export function pkPrice(d: Device): PkPrice | null {
   const official = officialPkPrices[d.slug];
   if (official) {
-    return { text: fmt(official.amount), official: true, note: official.note, sourceUrl: official.sourceUrl };
+    return { text: fmt(official.amount), amount: official.amount, official: true, note: official.note, sourceUrl: official.sourceUrl };
   }
   if (d.priceUsd) {
     // Round to the nearest Rs 1,000: this is an estimate, not a shop price.
     const approx = Math.round((d.priceUsd * PKR_PER_USD) / 1000) * 1000;
     return {
       text: `≈ ${fmt(approx)}`,
+      amount: approx,
       official: false,
       note: `Converted from US price at Rs ${PKR_PER_USD}/$; excludes PTA tax`,
     };

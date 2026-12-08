@@ -3,7 +3,8 @@ import { allDevices, allComparisons, bestLists, categories, devicesIn, fullName,
 import { allArticles } from "@/lib/articles";
 import { leaks } from "@/data/leaks";
 import { formatDate } from "@/lib/site";
-import { pkPrice } from "@/lib/price";
+import { priceInfo } from "@/lib/price";
+import { InlinePrice } from "@/components/currency/Price";
 import { DeviceRow, DeviceTile, DeviceCard } from "@/components/DeviceCard";
 import { ArticleRow } from "@/components/ArticleCard";
 import { CompareCard } from "@/components/CompareCard";
@@ -44,8 +45,7 @@ export default function Home() {
               <p className="mt-3 text-gray-300 max-w-xl">{featured.summary}</p>
               <p className="mt-3 text-xs text-gray-400">
                 Released {formatDate(featured.releaseDate)}
-                {pkPrice(featured) ? ` · Pakistan ${pkPrice(featured)!.text}` : ""}
-                {featured.priceUsd ? ` · US $${featured.priceUsd}` : ""}
+                <InlinePrice info={priceInfo(featured)} prefix=" · " full />
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href={`/specs/${featured.slug}`} className="btn rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white">
@@ -172,7 +172,7 @@ export default function Home() {
             <Panel>
               <SectionTitle icon={Icons.tag} href="/best/best-phones-under-800">Best value phones</SectionTitle>
               <div className="divide-y divide-border">
-                {valuePhones.map((d) => <DeviceRow key={d.slug} device={d} meta={`${pkPrice(d)?.text ?? `$${d.priceUsd}`} · ${d.highlights.chip}`} />)}
+                {valuePhones.map((d) => <DeviceRow key={d.slug} device={d} meta={<><InlinePrice info={priceInfo(d)} /> · {d.highlights.chip}</>} />)}
               </div>
             </Panel>
           )}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { allDevices, allComparisons, bestLists, fullName, getDevice } from "@/lib/devices";
 import { allArticles } from "@/lib/articles";
-import { pkPrice } from "@/lib/price";
+import { priceInfo } from "@/lib/price";
 import { leaks } from "@/data/leaks";
 import { PageHeader } from "@/components/PageHeader";
 import { SearchClient, type SearchItem } from "./SearchClient";
@@ -20,7 +20,8 @@ export default function SearchPage() {
       kind: "Specs",
       text: `${d.brand} ${d.category} ${d.highlights.chip}`,
       image: d.image?.src,
-      meta: [d.highlights.chip, pkPrice(d)?.text].filter(Boolean).join(" · "),
+      meta: d.highlights.chip,
+      price: priceInfo(d),
     })),
     ...leaks.map((l) => ({ title: `${l.name} leaks`, href: `/leaks/${l.slug}`, kind: "Leaks", text: `${l.brand} ${l.summary}`, meta: `Expected ${l.expectedDate}` })),
     ...allArticles().map((a) => ({

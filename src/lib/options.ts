@@ -1,5 +1,6 @@
 import { allDevices, categoryInfo, fullName } from "./devices";
-import { pkPrice } from "./price";
+import { priceInfo } from "./price";
+import type { PriceInfo } from "./currency";
 
 /** Everything the device picker needs, serialisable for the client. */
 export type DeviceOption = {
@@ -9,7 +10,7 @@ export type DeviceOption = {
   category: string;
   categoryLabel: string;
   image?: string;
-  price?: string;
+  price: PriceInfo;
 };
 
 export function deviceOptions(): DeviceOption[] {
@@ -20,6 +21,6 @@ export function deviceOptions(): DeviceOption[] {
     category: d.category,
     categoryLabel: categoryInfo(d.category).label,
     image: d.image?.src,
-    price: pkPrice(d)?.text ?? (d.priceUsd ? `$${d.priceUsd}` : undefined),
+    price: priceInfo(d),
   }));
 }

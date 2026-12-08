@@ -23,6 +23,9 @@
     if (!/^[a-f0-9]{32}$/.test(k)) return;
     if (!(w > 0 && w <= 1000 && h > 0 && h <= 1000)) return;
     if (!/^https:\/\/[a-z0-9.-]+\/[0-9]+\/$/.test(b)) return;
+    // This frame is a size variant hidden on this screen (e.g. the phone banner on a laptop):
+    // a hidden frame has no width, so stop here and don't request an ad from Adsterra.
+    if (!window.innerWidth || !window.innerHeight) { window.specspyHidden = true; return; }
     window.atOptions = { key: k, format: "iframe", height: h, width: w, params: {} };
     document.write('<script data-cfasync="false" src="' + b + k + '"><\/script>');
   })();
@@ -30,6 +33,7 @@
   // Tell the page whether an ad actually appeared, so empty slots can collapse
   // instead of leaving blank space. Checks for up to 10 seconds.
   (function () {
+    if (window.specspyHidden) return;
     var tries = 0;
     function report(filled) {
       try { parent.postMessage({ type: "specspy-ad", filled: filled }, location.origin); } catch (e) {}

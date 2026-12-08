@@ -9,12 +9,12 @@
  * `atOptions` variable and breaks when two banners share a page, and so the
  * ad network sees specspy.live as the site.
  *
- * Slots near the top of the page pass `eager` so they start loading immediately;
+ * Slots near the top of the page pass `eager` so they start loading straight from the HTML;
  * the rest load lazily as the reader scrolls toward them.
  *
  * If Adsterra returns no ad within 10 seconds, the slot collapses so the page
  * never shows an empty gap. Slots hidden by CSS on the current screen size
- * never load (loading="lazy" + display:none), so they cost nothing.
+ * never request an ad: ad-banner.html checks its own width first.
  *
  * With no key set: a grey placeholder shows in development, nothing in production.
  */
@@ -34,13 +34,6 @@ export function AdSlot({ size, className = "", eager = false }: { size: AdSize; 
   const key = keys[size];
   const frame = useRef<HTMLIFrameElement>(null);
   const [empty, setEmpty] = useState(false);
-
-  // Visible top-of-page slots start loading right away. Hidden size variants
-  // (display:none on this screen) stay lazy, so they never load.
-  useEffect(() => {
-    const el = frame.current;
-    if (eager && el && el.getClientRects().length > 0) el.loading = "eager";
-  }, [eager]);
 
   useEffect(() => {
     if (!key) return;
@@ -76,7 +69,9 @@ export function AdSlot({ size, className = "", eager = false }: { size: AdSize; 
         src={src}
         width={w}
         height={h}
-        loading="lazy"
+        // Top-of-page slots start loading straight from the HTML. If this size is hidden on the
+        // current screen, ad-banner.html sees it has no width and doesn't request an ad.
+        loading={eager ? "eager" : "lazy"}
         scrolling="no"
         className="block border-0 shrink-0"
       />

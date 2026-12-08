@@ -15,7 +15,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Cover, Icons, Panel, SectionTitle } from "@/components/Cover";
 import { PriceLine } from "@/components/DeviceCard";
-import { pkPrice } from "@/lib/price";
+import { pkPrice, priceInfo } from "@/lib/price";
+import { LocalPriceRow } from "@/components/currency/Price";
 import { deviceOptions } from "@/lib/options";
 import { CompareTool } from "@/components/CompareTool";
 import { InContentAd, LeaderboardAd } from "@/components/ads/AdBanner";
@@ -160,6 +161,11 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
                 <td className="px-4 py-2.5">{a.priceUsd ? `$${a.priceUsd}` : "—"}</td>
                 <td className="px-4 py-2.5">{b.priceUsd ? `$${b.priceUsd}` : "—"}</td>
               </tr>
+              <LocalPriceRow
+                infos={[priceInfo(a), priceInfo(b)]}
+                labelClass="px-4 py-2.5 text-left font-medium text-muted"
+                cellClass="px-4 py-2.5"
+              />
               {groups.map((g) => (
                 <GroupRows key={g.title} group={g} />
               ))}

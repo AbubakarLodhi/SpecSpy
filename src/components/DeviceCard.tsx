@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { Device } from "@/data/types";
 import { categoryInfo, fullName } from "@/lib/devices";
 import { formatDate } from "@/lib/site";
-import { pkPrice } from "@/lib/price";
+import type { ReactNode } from "react";
+import { priceInfo } from "@/lib/price";
+import { InlinePrice, PriceLine as LocalPriceLine } from "./currency/Price";
 import { Badge, Cover, Kicker } from "./Cover";
 
 export function StatusBadge({ status }: { status: Device["status"] }) {
@@ -40,23 +42,13 @@ export function DeviceCard({ device, badge }: { device: Device; badge?: string }
   );
 }
 
-/** PKR price first (official or approximate), US price underneath. */
+/** Price in the visitor's currency (rupees by default), with the other official price underneath. */
 export function PriceLine({ device, compact = false }: { device: Device; compact?: boolean }) {
-  const pk = pkPrice(device);
-  if (!pk && !device.priceUsd) {
+  const info = priceInfo(device);
+  if (!info.pkText && info.usd == null) {
     return <p className="mt-2 text-sm text-muted">{formatDate(device.releaseDate)}</p>;
   }
-  return (
-    <div className={compact ? "mt-0.5" : "mt-2"}>
-      {pk && (
-        <p className={`${compact ? "text-xs" : "text-sm"} font-bold text-accent`} title={pk.note}>
-          {pk.text}
-          {pk.official && !compact && <span className="ml-1.5 align-middle"><Badge tone="green">Official PK</Badge></span>}
-        </p>
-      )}
-      {device.priceUsd && <p className={`${compact ? "text-[10px]" : "text-xs"} text-muted`}>US ${device.priceUsd}</p>}
-    </div>
-  );
+  return <LocalPriceLine info={info} compact={compact} />;
 }
 
 /** Small product tile for the "popular phones" strip. */
@@ -72,20 +64,27 @@ export function DeviceTile({ device, badge }: { device: Device; badge?: string }
         )}
       </div>
       <p className="mt-2 text-xs font-semibold leading-tight group-hover:text-accent transition-colors">{fullName(device)}</p>
-      {pkPrice(device) || device.priceUsd ? <PriceLine device={device} compact /> : <p className="text-xs text-muted">Price TBA</p>}
+      {device.priceUsd != null || priceInfo(device).pkText ? <PriceLine device={device} compact /> : <p className="text-xs text-muted">Price TBA</p>}
     </Link>
   );
 }
 
 /** Row with a small thumbnail, used in lists and sidebars. */
-export function DeviceRow({ device, meta }: { device: Device; meta?: string }) {
+export function DeviceRow({ device, meta }: { device: Device; meta?: ReactNode }) {
   return (
     <Link href={`/specs/${device.slug}`} className="hover-img group flex gap-3 py-3 first:pt-0 last:pb-0">
       <Cover brand={device.brand} category={device.category} image={device.image} className="shrink-0 w-20 h-14 rounded-md" iconClass="w-1/2 h-1/2" showBrand={false} sizes="160px" />
       <div className="min-w-0">
         <Kicker>{categoryInfo(device.category).label}</Kicker>
         <p className="font-semibold text-sm leading-snug group-hover:text-accent transition-colors">{fullName(device)}</p>
-        <p className="mt-0.5 text-xs text-muted">{meta ?? `${formatDate(device.releaseDate)}${pkPrice(device) ? ` · ${pkPrice(device)!.text}` : ""}`}</p>
+        <p className="mt-0.5 text-xs text-muted">
+          {meta ?? (
+            <>
+              {formatDate(device.releaseDate)}
+              <InlinePrice info={priceInfo(device)} prefix=" · " />
+            </>
+          )}
+        </p>
       </div>
     </Link>
   );

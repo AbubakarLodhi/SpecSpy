@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { InlinePrice } from "./currency/Price";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { DeviceOption } from "@/lib/options";
 
@@ -129,7 +130,7 @@ export function DevicePicker({
           {selected ? (
             <>
               <span className="block truncate font-semibold">{selected.label}</span>
-              <span className="block truncate text-xs text-muted">{selected.categoryLabel}{selected.price ? ` · ${selected.price}` : ""}</span>
+              <span className="block truncate text-xs text-muted">{selected.categoryLabel}<InlinePrice info={selected.price} prefix=" · " /></span>
             </>
           ) : (
             <span className="text-muted">{disabled && emptyHint ? emptyHint : placeholder}</span>
@@ -199,7 +200,7 @@ export function DevicePicker({
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className={`block truncate text-sm ${isSelected ? "font-bold text-accent" : "font-medium"}`}>{o.label}</span>
-                          {o.price && <span className="block text-xs text-muted">{o.price}</span>}
+                          <span className="block text-xs text-muted"><InlinePrice info={o.price} /></span>
                         </span>
                         {isSelected && (
                           <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>

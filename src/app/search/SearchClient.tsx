@@ -4,8 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
+import type { PriceInfo } from "@/lib/currency";
+import { InlinePrice } from "@/components/currency/Price";
 
-export type SearchItem = { title: string; href: string; kind: string; text: string; image?: string; meta?: string };
+export type SearchItem = { title: string; href: string; kind: string; text: string; image?: string; meta?: string; price?: PriceInfo };
 
 const kindStyle: Record<string, string> = {
   Specs: "bg-accent text-white",
@@ -89,7 +91,12 @@ export function SearchClient({ items }: { items: SearchItem[] }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold group-hover:text-accent transition-colors">{r.title}</span>
-                {r.meta && <span className="block truncate text-xs text-muted">{r.meta}</span>}
+                {(r.meta || r.price) && (
+                  <span className="block truncate text-xs text-muted">
+                    {r.meta}
+                    {r.price && <InlinePrice info={r.price} prefix={r.meta ? " · " : ""} />}
+                  </span>
+                )}
               </span>
               <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${kindStyle[r.kind] ?? "bg-chip"}`}>{r.kind}</span>
             </Link>
