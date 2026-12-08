@@ -64,4 +64,4 @@ There is no Pakistan price yet. For reference, the [Galaxy S26 Ultra](/specs/sam
 
 If you are buying a Samsung flagship right now, the S26 Ultra is still an excellent phone, and its price may drop once the S27 arrives. If battery life is your top priority, the rumoured jump to about 5,700 mAh makes the S27 Ultra worth waiting a couple of months for.
 
-We will update this page as new leaks appear and when Samsung confirms the launch.
+We will update this page as new leaks appear and when Samsung confirms the launch. Follow every new leak in our [Galaxy S27 Ultra leak tracker](/leaks/samsung-galaxy-s27-ultra).
