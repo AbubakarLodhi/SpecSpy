@@ -9,6 +9,9 @@
  * `atOptions` variable and breaks when two banners share a page, and so the
  * ad network sees specspy.live as the site.
  *
+ * Slots near the top of the page pass `eager` so they start loading immediately;
+ * the rest load lazily as the reader scrolls toward them.
+ *
  * If Adsterra returns no ad within 10 seconds, the slot collapses so the page
  * never shows an empty gap. Slots hidden by CSS on the current screen size
  * never load (loading="lazy" + display:none), so they cost nothing.
@@ -26,11 +29,18 @@ const isDev = process.env.NODE_ENV !== "production";
 export type AdSize = keyof typeof keys;
 
 /** One banner of a fixed size. `className` goes on the wrapper (spacing, responsive visibility). */
-export function AdSlot({ size, className = "" }: { size: AdSize; className?: string }) {
+export function AdSlot({ size, className = "", eager = false }: { size: AdSize; className?: string; eager?: boolean }) {
   const [w, h] = size.split("x").map(Number);
   const key = keys[size];
   const frame = useRef<HTMLIFrameElement>(null);
   const [empty, setEmpty] = useState(false);
+
+  // Visible top-of-page slots start loading right away. Hidden size variants
+  // (display:none on this screen) stay lazy, so they never load.
+  useEffect(() => {
+    const el = frame.current;
+    if (eager && el && el.getClientRects().length > 0) el.loading = "eager";
+  }, [eager]);
 
   useEffect(() => {
     if (!key) return;
@@ -75,19 +85,19 @@ export function AdSlot({ size, className = "" }: { size: AdSize; className?: str
 }
 
 /** Wide banner: 728×90 on tablets and up, 468×60 on large phones, 320×50 on phones. */
-export function LeaderboardAd({ className = "my-6" }: { className?: string }) {
+export function LeaderboardAd({ className = "my-6", eager = false }: { className?: string; eager?: boolean }) {
   return (
     <>
-      <AdSlot size="728x90" className={`hidden md:flex ${className}`} />
-      <AdSlot size="468x60" className={`hidden sm:flex md:hidden ${className}`} />
-      <AdSlot size="320x50" className={`flex sm:hidden ${className}`} />
+      <AdSlot size="728x90" className={`hidden md:flex ${className}`} eager={eager} />
+      <AdSlot size="468x60" className={`hidden sm:flex md:hidden ${className}`} eager={eager} />
+      <AdSlot size="320x50" className={`flex sm:hidden ${className}`} eager={eager} />
     </>
   );
 }
 
 /** 300×250 box, good inside articles and sidebars. */
-export function RectangleAd({ className = "my-6" }: { className?: string }) {
-  return <AdSlot size="300x250" className={`flex ${className}`} />;
+export function RectangleAd({ className = "my-6", eager = false }: { className?: string; eager?: boolean }) {
+  return <AdSlot size="300x250" className={`flex ${className}`} eager={eager} />;
 }
 
 /**

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { preconnect } from "react-dom";
 import { adsConfig } from "@/config/ads";
 import { LeaderboardAd } from "@/components/ads/AdBanner";
 import { MobileAnchorAd, SideRailAds } from "@/components/ads/SiteAds";
@@ -41,14 +42,23 @@ export const viewport: Viewport = {
 };
 
 const socialBarSrc = adsConfig.socialBarSrc;
+const adOrigins = [
+  ...new Set(
+    [adsConfig.bannerScriptBase, adsConfig.nativeSrc, socialBarSrc, ...adsConfig.siteScripts]
+      .filter(Boolean)
+      .map((u) => new URL(u).origin),
+  ),
+];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  // Open connections to Adsterra's servers early so ads start faster.
+  for (const origin of adOrigins) preconnect(origin);
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <Header />
         <div className="mx-auto w-full max-w-7xl px-4">
-          <LeaderboardAd className="mt-4 mb-0" />
+          <LeaderboardAd className="mt-4 mb-0" eager />
         </div>
         <main className="flex-1">{children}</main>
         <div className="mx-auto w-full max-w-7xl px-4">
@@ -72,10 +82,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         {/* Adsterra Social Bar: loads after the page is interactive so it doesn't slow it down. */}
-        {socialBarSrc && <Script src={socialBarSrc} strategy="lazyOnload" />}
+        {socialBarSrc && <Script src={socialBarSrc} strategy="afterInteractive" />}
         {/* Other site-wide Adsterra units (src/config/ads.ts → siteScripts). */}
         {adsConfig.siteScripts.map((src) => (
-          <Script key={src} src={src} strategy="lazyOnload" data-cfasync="false" />
+          <Script key={src} src={src} strategy="afterInteractive" data-cfasync="false" />
         ))}
       </body>
     </html>

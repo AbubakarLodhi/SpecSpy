@@ -253,7 +253,7 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
         </div>
 
         <aside className="space-y-6 lg:self-stretch">
-          <RectangleAd className="my-0" />
+          <RectangleAd className="my-0" eager />
           {articles.length > 0 && (
             <Panel>
               <SectionTitle icon={Icons.news}>Latest on {d.name}</SectionTitle>

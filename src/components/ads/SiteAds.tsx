@@ -13,8 +13,8 @@ import { AdSlot } from "./AdBanner";
 export function SideRailAds() {
   return (
     <>
-      <AdSlot size="160x600" className="hidden min-[1680px]:flex fixed left-4 top-36 z-30" />
-      <AdSlot size="160x600" className="hidden min-[1680px]:flex fixed right-4 top-36 z-30" />
+      <AdSlot size="160x600" className="hidden min-[1680px]:flex fixed left-4 top-36 z-30" eager />
+      <AdSlot size="160x600" className="hidden min-[1680px]:flex fixed right-4 top-36 z-30" eager />
     </>
   );
 }
@@ -27,7 +27,7 @@ export function MobileAnchorAd() {
     <div className="md:hidden [&:not(:has(iframe,.border-dashed))]:hidden">
       <div className="h-[58px]" aria-hidden />
       <div className="fixed inset-x-0 bottom-0 z-40 flex justify-center border-t border-border bg-white/95 py-1 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] backdrop-blur">
-        <AdSlot size="320x50" className="flex" />
+        <AdSlot size="320x50" className="flex" eager />
         <button
           type="button"
           onClick={() => setClosed(true)}
