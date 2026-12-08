@@ -38,6 +38,18 @@ export type PkPrice = {
   sourceUrl?: string;
 };
 
+/**
+ * A real, published price for structured data (schema.org Offer), or null.
+ * Uses the official Pakistan price when known, otherwise the official US launch price.
+ * The approximate rupee conversion is never used here: it is an estimate, not a price.
+ */
+export function publishedPrice(d: Device): { price: number; currency: "PKR" | "USD"; url?: string } | null {
+  const official = officialPkPrices[d.slug];
+  if (official) return { price: official.amount, currency: "PKR", url: official.sourceUrl };
+  if (d.priceUsd) return { price: d.priceUsd, currency: "USD" };
+  return null;
+}
+
 export function pkPrice(d: Device): PkPrice | null {
   const official = officialPkPrices[d.slug];
   if (official) {

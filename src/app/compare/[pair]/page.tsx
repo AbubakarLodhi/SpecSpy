@@ -10,7 +10,7 @@ import {
   fullName,
   parseCompareSlug,
 } from "@/lib/devices";
-import { formatDate } from "@/lib/site";
+import { absoluteUrl, formatDate } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Cover, Icons, Panel, SectionTitle } from "@/components/Cover";
@@ -212,7 +212,8 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
           "@context": "https://schema.org",
           "@type": "WebPage",
           name: title,
-          about: [a, b].map((d) => ({ "@type": "Product", name: fullName(d), brand: { "@type": "Brand", name: d.brand } })),
+          // Plain links to each device's spec page (no "Product" here: Google requires a price on every Product).
+          about: [a, b].map((d) => ({ "@type": "Thing", name: fullName(d), url: absoluteUrl(`/specs/${d.slug}`) })),
         }}
       />
     </div>

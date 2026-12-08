@@ -15,7 +15,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Cover, Icons, Panel, SectionTitle } from "@/components/Cover";
 import { Phone3D } from "@/components/Phone3D";
-import { pkPrice } from "@/lib/price";
+import { pkPrice, publishedPrice } from "@/lib/price";
 import { deviceOptions } from "@/lib/options";
 import { DeviceRow, StatusBadge } from "@/components/DeviceCard";
 import { ArticleCard } from "@/components/ArticleCard";
@@ -56,6 +56,7 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
 
   const name = fullName(d);
   const pk = pkPrice(d);
+  const published = publishedPrice(d);
   const cat = categoryInfo(d.category);
   const comparisons = comparisonsFor(d).slice(0, 8);
   const related = devicesIn(d.category).filter((x) => x.slug !== d.slug).slice(0, 5);
@@ -276,19 +277,31 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
 
       <JsonLd
         data={[
-          {
-            "@context": "https://schema.org",
-            "@type": "Product",
-            ...(d.image ? { image: absoluteUrl(d.image.src) } : {}),
-            name,
-            brand: { "@type": "Brand", name: d.brand },
-            description: d.summary,
-            url: absoluteUrl(`/specs/${d.slug}`),
-            releaseDate: d.releaseDate,
-            additionalProperty: d.specs.flatMap((g) =>
-              g.rows.map(([label, value]) => ({ "@type": "PropertyValue", name: `${g.title}: ${label}`, value })),
-            ),
-          },
+          // Google requires a price (offers), review or rating on every Product.
+          // Devices without a published price get no Product markup at all.
+          ...(published
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "Product",
+                  ...(d.image ? { image: absoluteUrl(d.image.src) } : {}),
+                  name,
+                  brand: { "@type": "Brand", name: d.brand },
+                  description: d.summary,
+                  url: absoluteUrl(`/specs/${d.slug}`),
+                  releaseDate: d.releaseDate,
+                  offers: {
+                    "@type": "Offer",
+                    price: published.price,
+                    priceCurrency: published.currency,
+                    url: published.url ?? absoluteUrl(`/specs/${d.slug}`),
+                  },
+                  additionalProperty: d.specs.flatMap((g) =>
+                    g.rows.map(([label, value]) => ({ "@type": "PropertyValue", name: `${g.title}: ${label}`, value })),
+                  ),
+                },
+              ]
+            : []),
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
