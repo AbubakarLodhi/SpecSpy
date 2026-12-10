@@ -22,6 +22,8 @@ export type ArticleType = "news" | "leak" | "guide" | "review";
 export type Article = {
   slug: string;
   title: string;
+  /** Optional shorter title for search results (≤60 chars). */
+  seoTitle?: string;
   description: string;
   date: string;
   updated?: string;
@@ -54,6 +56,7 @@ function load(): Article[] {
       return {
         slug: file.replace(/\.md$/, ""),
         title: String(data.title),
+        seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
         description: String(data.description ?? ""),
         date: String(data.date),
         updated: data.updated ? String(data.updated) : undefined,

@@ -1,5 +1,6 @@
 ---
 title: "Android December 2026 Drop: 7 New Features, From Tap to Share to 3D Emoji"
+seoTitle: "Android December 2026 Drop: 7 New Features"
 description: "Google's December Android Drop adds tap to share beyond Pixel, Gemini on Android Auto, a Google Photos video maker, Family Hub, ASL sign-to-text and 3D emoji."
 date: "2026-12-09"
 type: "news"

@@ -1,5 +1,6 @@
 ---
 title: "iPhone 18 Pro vs Galaxy S26 Ultra: Which Flagship Should You Buy in Pakistan?"
+seoTitle: "iPhone 18 Pro vs Galaxy S26 Ultra: Which to Buy in Pakistan"
 description: "Apple's iPhone 18 Pro against Samsung's Galaxy S26 Ultra: display, chip, cameras, battery, charging and official Pakistan prices compared."
 date: "2026-12-09"
 type: "guide"

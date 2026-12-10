@@ -1,5 +1,6 @@
 ---
 title: "iPhone 18 Pro and 18 Pro Max Price in Pakistan: PTA-Approved Prices Start at Rs 563,999"
+seoTitle: "iPhone 18 Pro Price in Pakistan (PTA): From Rs 563,999"
 description: "Official PTA-approved prices for every iPhone 18 Pro and 18 Pro Max storage option in Pakistan, where to buy, and what the warranty covers."
 date: "2026-12-09"
 type: "news"

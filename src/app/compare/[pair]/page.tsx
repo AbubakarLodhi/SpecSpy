@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip, fitTitle } from "@/lib/seo";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Device } from "@/data/types";
@@ -34,8 +35,14 @@ export async function generateMetadata({ params }: PageProps<"/compare/[pair]">)
   if (!parsed) return {};
   const { a, b, canonical } = parsed;
   return {
-    title: `${fullName(a)} vs ${fullName(b)}: Specs Comparison`,
-    description: `${fullName(a)} vs ${fullName(b)} compared side by side: display, chip, cameras, battery, charging and price. See which one is better for you.`,
+    title: fitTitle(
+      `${fullName(a)} vs ${fullName(b)}: Specs Comparison`,
+      `${fullName(a)} vs ${fullName(b)}: Specs & Price`,
+      `${fullName(a)} vs ${fullName(b)}`,
+      `${a.name} vs ${b.name}: Specs & Price`,
+      `${a.name} vs ${b.name}`,
+    ),
+    description: clip(`${fullName(a)} vs ${fullName(b)}: compare ${a.category === "laptops" ? "display, chip, memory, battery life, weight" : a.category === "watches" ? "display, chip, health sensors, battery life" : "display, chip, cameras, battery, charging"} and price side by side, and see which one is better for you.`),
     alternates: { canonical: `/compare/${canonical}` },
   };
 }

@@ -144,7 +144,7 @@ export const bestLists: BestList[] = [
   {
     slug: "best-laptops",
     title: "Best Laptops",
-    description: "Laptops worth buying right now for students, work and creators.",
+    description: "The best laptops to buy right now for students, office work and creators, ranked with key specs, battery life and prices in Pakistan.",
     pick: () => devicesIn("laptops"),
     reason: (d) => `${d.highlights.chip}, ${d.highlights.ram} RAM, ${d.highlights.battery}`,
   },

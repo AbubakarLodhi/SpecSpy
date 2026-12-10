@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `About ${site.name}: who we are and how we collect specs, leaks and news.`,
+  description: `About ${site.name}: who we are, how we check phone, laptop and smartwatch specs against official sources, and how we cover leaks, prices and news.`,
   alternates: { canonical: "/about" },
 };
 

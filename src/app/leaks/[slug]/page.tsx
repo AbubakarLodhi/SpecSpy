@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip, fitTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { leaks } from "@/data/leaks";
 import type { LeakConfidence } from "@/data/types";
@@ -23,8 +24,13 @@ export async function generateMetadata({ params }: PageProps<"/leaks/[slug]">): 
   const l = getLeak((await params).slug);
   if (!l) return {};
   return {
-    title: `${l.name} Leaks: Release Date, Specs & Price Rumors`,
-    description: `Everything we know about the ${l.name}: expected release date (${l.expectedDate}), leaked specs, design and price. ${l.summary}`.slice(0, 300),
+    title: fitTitle(
+      `${l.name} Leaks: Release Date, Specs & Price Rumors`,
+      `${l.name} Leaks: Release Date, Specs & Price`,
+      `${l.name} Leaks: Specs, Price & Release Date`,
+      `${l.name} Leaks & Rumors`,
+    ),
+    description: clip(`${l.name} leaks and rumours: ${l.summary}`),
     alternates: { canonical: `/leaks/${l.slug}` },
   };
 }

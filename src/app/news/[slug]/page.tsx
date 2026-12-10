@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip, fitTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { allArticles, articleTypeLabel, getArticle } from "@/lib/articles";
 import { getDevice } from "@/lib/devices";
@@ -23,9 +24,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/news/[slug]">): Promise<Metadata> {
   const a = getArticle((await params).slug);
   if (!a) return {};
+  const image = a.devices.map((s) => getDevice(s)?.image).find(Boolean);
   return {
-    title: a.title,
-    description: a.description,
+    title: fitTitle(a.seoTitle ?? a.title, a.title),
+    description: clip(a.description),
     alternates: { canonical: `/news/${a.slug}` },
     openGraph: {
       type: "article",
@@ -34,6 +36,9 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">): P
       description: a.description,
       publishedTime: a.date,
       modifiedTime: a.updated ?? a.date,
+      images: image
+        ? [{ url: image.src, width: image.width, height: image.height, alt: image.alt }]
+        : [{ url: "/opengraph-image", width: 1200, height: 630, alt: site.name }],
     },
   };
 }

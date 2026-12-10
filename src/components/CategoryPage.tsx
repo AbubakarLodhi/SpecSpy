@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip, fitTitle } from "@/lib/seo";
 import type { Category } from "@/data/types";
 import { categoryInfo, devicesIn } from "@/lib/devices";
 import { DeviceCard } from "./DeviceCard";
@@ -10,15 +11,15 @@ import { NativeAd } from "./ads/NativeAd";
 const intro: Record<Category, string> = {
   phones:
     "Full specifications and prices in Pakistan for the latest smartphones from Apple, Samsung, Google, OnePlus and more: display, chipset, cameras, battery and release date.",
-  laptops: "Specs and prices for the newest laptops: processor, memory, display, battery life, weight and launch price.",
-  watches: "Smartwatch specs and prices compared: display, chip, health sensors and battery life.",
+  laptops: "Specs and prices in Pakistan for the newest laptops from Apple, Dell, Samsung and more: processor, memory, display, battery life, weight and launch price.",
+  watches: "Smartwatch specs and prices in Pakistan for Apple Watch, Galaxy Watch, Pixel Watch and more: display, chip, health sensors, battery life and price.",
 };
 
 export function categoryMetadata(id: Category): Metadata {
   const c = categoryInfo(id);
   return {
-    title: `Latest ${c.label}: Prices in Pakistan, Full Specs & Release Dates`,
-    description: intro[id],
+    title: fitTitle(`Latest ${c.label}: Prices in Pakistan & Full Specs`, `Latest ${c.label}: Prices in Pakistan & Specs`),
+    description: clip(intro[id]),
     alternates: { canonical: c.path },
   };
 }

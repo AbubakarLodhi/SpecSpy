@@ -1,5 +1,6 @@
 ---
 title: "Galaxy S27 Ultra Leaks: Price, Specs and Launch Date (Everything We Know)"
+seoTitle: "Galaxy S27 Ultra Leaks: Price, Specs & Launch Date"
 description: "Leaked prices, a 3,000-nit display, a 5,700 mAh battery, no 3x camera and a February 2027 launch window: the latest Galaxy S27 and S27 Ultra rumours in one place."
 date: "2026-12-09"
 type: "leak"

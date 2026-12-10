@@ -1,5 +1,6 @@
 ---
 title: "Best Laptops of 2026: MacBook Pro M6 vs Dell XPS 14 vs Galaxy Book6 Ultra and More"
+seoTitle: "Best Laptops 2026: MacBook Pro M6 vs XPS 14 vs Book6 Ultra"
 description: "The new MacBook Pro with M6, MacBook Air M5, Dell's redesigned XPS 14 and Samsung's Galaxy Book6 Ultra compared on performance, battery life, display, weight and price."
 date: "2026-12-09"
 type: "guide"

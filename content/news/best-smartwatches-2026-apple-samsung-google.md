@@ -1,5 +1,6 @@
 ---
-title: "Best Smartwatches of 2026: Apple Watch Ultra 4 vs Galaxy Watch Ultra2 vs Pixel Watch 5 and More"
+title: "Best Smartwatches of 2026: Apple Watch Ultra 4 vs Galaxy Watch Ultra 2 vs Pixel Watch 5 and More"
+seoTitle: "Best Smartwatches 2026: Apple vs Samsung vs Google"
 description: "We compare 2026's top smartwatches from Apple, Samsung and Google on battery life, display, health features and price, so you can pick the right one."
 date: "2026-12-09"
 type: "guide"

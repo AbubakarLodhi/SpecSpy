@@ -1,5 +1,6 @@
 ---
 title: "Galaxy S25 Ultra vs iPhone 16 Pro: Which Flagship Should You Buy?"
+seoTitle: "Galaxy S25 Ultra vs iPhone 16 Pro: Which Should You Buy?"
 description: "Samsung's 6.9-inch Galaxy S25 Ultra against Apple's 6.3-inch iPhone 16 Pro: display, cameras, battery, charging and price compared."
 date: "2026-12-06"
 type: "guide"

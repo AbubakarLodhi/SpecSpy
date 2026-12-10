@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clip, fitTitle } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { devices } from "@/data/devices";
@@ -39,8 +40,14 @@ export async function generateMetadata({ params }: PageProps<"/specs/[slug]">): 
   const pk = pkPrice(d);
   const price = pk ? `, price in Pakistan ${pk.text}` : d.priceUsd ? `, price $${d.priceUsd}` : "";
   return {
-    title: `${name} Price in Pakistan, Full Specs & Release Date`,
-    description: `${name} specifications: ${d.highlights.display}, ${d.highlights.chip}, ${d.highlights.battery}${price}. Pros, cons and comparisons.`,
+    title: fitTitle(
+      `${name} Price in Pakistan, Specs & Release Date`,
+      `${name} Price in Pakistan & Full Specs`,
+      `${name} Price in Pakistan & Specs`,
+      `${name} Specs & Price`,
+      `${name} Specs`,
+    ),
+    description: clip(`${name} specs${price}: ${d.highlights.display}, ${d.highlights.chip}, ${d.highlights.battery}. Pros, cons and comparisons.`),
     alternates: { canonical: `/specs/${d.slug}` },
     openGraph: {
       type: "article",
