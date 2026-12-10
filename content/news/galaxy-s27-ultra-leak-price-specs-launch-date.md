@@ -1,6 +1,6 @@
 ---
 title: "Galaxy S27 Ultra Leaks: Price, Specs and Launch Date (Everything We Know)"
-description: "Leaked prices, a 5,700 mAh battery, 60W charging and a February 2027 launch window: the latest Galaxy S27 and S27 Ultra rumours in one place."
+description: "Leaked prices, a 3,000-nit display, a 5,700 mAh battery, no 3x camera and a February 2027 launch window: the latest Galaxy S27 and S27 Ultra rumours in one place."
 date: "2026-12-09"
 type: "leak"
 devices: []
@@ -34,14 +34,22 @@ Reports so far point to these specs for the Ultra:
 | | Leaked Galaxy S27 Ultra | Galaxy S26 Ultra (current) |
 |---|---|---|
 | **Chip** | Snapdragon 8 Elite Extreme Gen 6 (Exynos 2700 possible in some markets) | Snapdragon 8 Elite Gen 5 for Galaxy |
-| **Display** | About 6.9 inches, improved Privacy Display | 6.9-inch QHD+ with Privacy Display |
+| **Display** | About 6.9 inches, up to 3,000 nits, hardware-improved Privacy Display | 6.9-inch QHD+, 2,600 nits, Privacy Display |
 | **Main camera** | 200MP | 200MP |
+| **3× telephoto** | Dropped (3× cropped from the 200MP main camera) | 10MP |
 | **5× telephoto** | New 200MP sensor (Notebookcheck) or 50MP (Gulf News) | 50MP |
 | **Selfie camera** | 16MP | 12MP |
 | **Battery** | About 5,700 mAh | 5,000 mAh |
 | **Charging** | 60W wired, 25W wireless | Super Fast Charging 3.0 |
 
 The two reports disagree on the 5× telephoto, so treat that row with extra caution. Gulf News also points to a listing in China's 3C database showing a **5,534 mAh** rated battery, which Samsung could market as about 5,700 mAh.
+
+## Latest leaks (10 December update)
+
+- **Brighter screen:** tipster Ice Universe says the S27 Ultra peaks at **3,000 nits**, 400 more than the S26 Ultra ([Gadget Review](https://www.gadgetreview.com/samsung-galaxy-s27-ultra-leak-reveals-bright-3000-nit-display-and-virtual-3x-zoom)).
+- **No dedicated 3× camera:** One UI 9.5 beta code suggests 3× zoom will be a crop from the 200MP main sensor, while the 5× telephoto stays. The laser autofocus module may go too ([Android Authority](https://www.androidauthority.com/galaxy-s27-ultra-laser-autofocus-leak-3738654/)).
+- **Better Privacy Display:** the Ultra reportedly gets a hardware-improved version, while the new S27 Pro keeps roughly the S26 Ultra's ([Android Authority](https://www.androidauthority.com/samsung-galaxy-s27-ultra-ultra-pro-privacy-display-leak-3742553/)). The tipster rates this only 60% certain.
+- **Slightly bigger body:** CAD-based dummies measure **163.76 × 78.25 × 7.97 mm**, a touch larger than the S26 Ultra, with the camera bar moved higher and the S Pen kept ([Android Authority](https://www.androidauthority.com/samsung-galaxy-s27-ultra-dummy-leak-3730910/)). S26 Ultra cases probably won't fit.
 
 ## Leaked prices
 
