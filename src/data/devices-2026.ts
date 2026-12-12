@@ -604,4 +604,39 @@ export const devices2026: Device[] = [
     cons: ["$400 more than the M5 model's launch price", "Thunderbolt 4, not Thunderbolt 5 like the M5 Pro and M5 Max"],
     summary: "Apple's newest 14-inch MacBook Pro with the M6 chip: a 12-core CPU and GPU with up to 30% faster graphics than M5, 1TB of storage, Wi-Fi 7 and up to 24 hours of battery, from $1,999.",
   },
+  {
+    // Specs and prices checked on 12 Dec 2026 on Xiaomi China's official store and spec sheet:
+    // mi.com/shop/buy/detail?product_id=25971 and mi.com/prod/xiaomi-18/specs
+    slug: "xiaomi-18",
+    name: "Xiaomi 18",
+    brand: "Xiaomi",
+    category: "phones",
+    status: "released",
+    releaseDate: "2026-12-10",
+    highlights: {
+      display: '6.4" AMOLED, 120Hz, 4,000 nits',
+      chip: "Snapdragon 8 Elite Gen 6 (2 nm)",
+      ram: "12GB / 16GB",
+      storage: "256GB / 512GB / 1TB",
+      battery: "7,250 mAh",
+      mainCamera: "200MP Leica",
+      os: "Xiaomi HyperOS 4",
+      weight: "200 g",
+    },
+    scores: { batteryMah: 7250, mainCameraMp: 200, refreshHz: 120, chargingW: 100 },
+    specs: [
+      { title: "Display", rows: [["Size", '6.4" flat, very thin even bezels'], ["Type", "AMOLED"], ["Resolution", "2436 × 1120"], ["Refresh rate", "Up to 120Hz"], ["Touch sampling", "Up to 300Hz"], ["Peak brightness", "4,000 nits"], ["HDR", "HDR10+, HDR Vivid, Dolby Vision"]] },
+      { title: "Performance", rows: [["Chipset", "Snapdragon 8 Elite Gen 6 (TSMC 2 nm)"], ["CPU", "Qualcomm 4th-gen Oryon, up to 5GHz"], ["RAM", "12GB / 16GB LPDDR5X"], ["Storage", "256GB / 512GB / 1TB UFS 4.1"]] },
+      { title: "Camera", rows: [["Main", "200MP Leica, Light Hunter 960 1/1.28\" sensor, f/1.67, 23 mm, OIS"], ["Telephoto", "200MP Leica periscope, 1/1.56\" sensor, f/2.6, 3.2× optical, OIS"], ["Ultra-wide", "50MP, f/2.4, 102°"], ["Front", "50MP, f/2.2, autofocus"], ["Video", "Up to 8K 30fps; 4K up to 120fps; front 4K 60fps"]] },
+      { title: "Battery", rows: [["Capacity", "7,250 mAh (typical), silicon-carbon"], ["Wired charging", "100W HyperCharge (100W PPS supported)"], ["Wireless charging", "50W HyperCharge wireless"], ["Reverse charging", "27W wired, plus reverse wireless"]] },
+      { title: "Body", rows: [["Size", "151.8 × 72 × 8.41 mm (8.53 mm purple)"], ["Weight", "200 g (205 g purple)"], ["Water resistance", "IP68 (1.5 m for 30 min, Xiaomi lab test)"], ["Colours", "White, black, icy purple"], ["Fingerprint", "3D ultrasonic, in-display"]] },
+      { title: "Connectivity", rows: [["Wi-Fi", "Wi-Fi 7"], ["Bluetooth", "6.0"], ["USB", "USB-C, USB 3.2 Gen 1 (5Gbps)"], ["NFC", "Yes"], ["Audio", "Stereo speakers, no headphone jack"]] },
+      { title: "Software", rows: [["OS at launch", "Xiaomi HyperOS 4"]] },
+      { title: "Price (China)", rows: [["12GB + 256GB", "¥5,499"], ["12GB + 512GB", "¥5,799"], ["16GB + 512GB", "¥6,299"], ["16GB + 1TB", "¥7,499"], ["Global price", "Not announced yet"]] },
+    ],
+    pros: ["Two 200MP Leica cameras, including a 3.2× periscope, in a compact phone", "Huge 7,250 mAh battery with 100W wired and 50W wireless charging", "Bright 4,000-nit 6.4-inch screen and IP68 in a 200 g body"],
+    cons: ["China only for now: no global launch date or price yet", "Lower 2436 × 1120 resolution than many flagships"],
+    summary:
+      "Xiaomi's compact 2026 flagship: a 6.4-inch 120Hz AMOLED, Snapdragon 8 Elite Gen 6, two 200MP Leica cameras and a 7,250 mAh battery with 100W charging, from ¥5,499 in China.",
+  },
 ];

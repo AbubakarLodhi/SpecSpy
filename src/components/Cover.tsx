@@ -40,14 +40,14 @@ export function Cover({
 }) {
   if (image) {
     return (
-      <div className={`relative overflow-hidden bg-[#f4f4f4] ${className}`}>
+      <div className={`relative overflow-hidden ${image.fit === "contain" ? "bg-white" : "bg-[#f4f4f4]"} ${className}`}>
         <Image
           src={image.src}
           alt={image.alt}
           fill
           sizes={sizes}
           priority={priority}
-          className="cover-art object-cover"
+          className={`cover-art ${image.fit === "contain" ? "object-contain p-[4%]" : "object-cover"}`}
         />
       </div>
     );

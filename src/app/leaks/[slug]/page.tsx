@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { clip, fitTitle } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { leaks } from "@/data/leaks";
+import Link from "next/link";
+import { getDevice } from "@/lib/devices";
 import type { LeakConfidence } from "@/data/types";
 import { absoluteUrl, formatDate, site } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -51,6 +53,14 @@ export default async function LeakPage({ params }: PageProps<"/leaks/[slug]">) {
       <p className="text-sm text-muted">{l.brand} · Leak tracker</p>
       <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">{l.name}: everything we know so far</h1>
       <p className="mt-3 text-muted">{l.summary}</p>
+      {getDevice(l.slug) && (
+        <p className="mt-3 rounded-md bg-surface shadow-sm px-4 py-3 text-sm">
+          It&apos;s official.{" "}
+          <Link href={`/specs/${l.slug}`} className="font-semibold text-accent hover:underline">
+            See the full {l.name} specs and price →
+          </Link>
+        </p>
+      )}
       <div className="mt-5 flex flex-wrap gap-3 text-sm">
         <div className="rounded-md bg-surface shadow-sm px-4 py-3">
           <p className="text-xs text-muted">{l.expectedDateIsExact ? "Launches in" : "Expected release"}</p>

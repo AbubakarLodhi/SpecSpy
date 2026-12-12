@@ -16,6 +16,8 @@ export type DeviceImage = {
   credit: string;
   /** Official page the image came from */
   sourceUrl: string;
+  /** "contain" for product shots on a white background: show the whole image instead of cropping it to fill. */
+  fit?: "cover" | "contain";
 };
 
 export type Device = {

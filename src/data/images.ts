@@ -8,6 +8,7 @@ import type { DeviceImage } from "./types";
 const apple = "Apple";
 const samsung = "Samsung";
 const google = "Google";
+const xiaomi = "Xiaomi";
 
 export const deviceImages: Record<string, DeviceImage> = {
   "apple-iphone-18-pro": { src: "/images/devices/iphone-18-pro-2up.jpg", width: 1200, height: 630, alt: "Apple iPhone 18 Pro", credit: apple, sourceUrl: "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/" },
@@ -43,4 +44,6 @@ export const deviceImages: Record<string, DeviceImage> = {
   "dell-xps-14-2026": { src: "/images/devices/dell-xps-14-2026.jpg", width: 1200, height: 630, alt: "Dell XPS 14 (2026)", credit: "Dell", sourceUrl: "https://www.dell.com/en-us/blog/this-is-xps-now" },
   "samsung-galaxy-book6-ultra": { src: "/images/devices/galaxy-book6-ultra.jpg", width: 1200, height: 630, alt: "Samsung Galaxy Book6 Ultra", credit: samsung, sourceUrl: "https://news.samsung.com/us/samsungs-powerful-galaxy-book6-series-available-march-11/" },
   "apple-macbook-pro-14-m6": { src: "/images/devices/macbook-pro-14-m6.jpg", width: 1200, height: 630, alt: "Apple MacBook Pro 14-inch with M6", credit: apple, sourceUrl: "https://www.apple.com/newsroom/2026/10/apple-introduces-the-new-14-inch-macbook-pro-with-m6/" },
+
+  "xiaomi-18": { src: "/images/devices/xiaomi-18.jpg", width: 800, height: 800, fit: "contain", alt: "Xiaomi 18 in black, white and icy purple", credit: xiaomi, sourceUrl: "https://www.mi.com/shop/buy/detail?product_id=25971" },
 };
