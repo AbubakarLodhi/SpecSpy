@@ -26,7 +26,7 @@ export default function Disclaimer() {
         not affiliated with or endorsed by any manufacturer mentioned.
       </p>
       <h2>Advertising</h2>
-      <p>This site shows third-party ads. Ads do not influence our specs, comparisons or verdicts.</p>
+      <p>This site shows ads from third-party partners, including Google AdSense. Ads are labelled and do not influence our specs, comparisons or verdicts.</p>
     </StaticPage>
   );
 }

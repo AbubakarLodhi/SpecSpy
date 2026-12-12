@@ -39,6 +39,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   // Google Search Console → "HTML tag" method: put the content="..." value here via env.
+  // AdSense site ownership (meta-tag method, alongside the AdSense script in <head>).
+  other: adsConfig.adsenseClient ? { "google-adsense-account": adsConfig.adsenseClient } : undefined,
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
     : undefined,
@@ -66,6 +68,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   for (const origin of adOrigins) preconnect(origin);
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable} ${geistMono.variable} h-full antialiased`}>
+      <head>
+        {/* Google AdSense: a plain script tag in <head>, as Google asks, so its crawler sees it in the HTML. */}
+        {adsConfig.adsenseClient && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsConfig.adsenseClient}`}
+            crossOrigin="anonymous"
+          />
+        )}
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         <CurrencyProvider rates={rates}>
         <Header />

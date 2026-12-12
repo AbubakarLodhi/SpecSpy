@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <StaticPage title="Privacy Policy" path="/privacy-policy" description="What we collect, how ads work on this site, and your choices.">
-      <p><em>Last updated: December 6, 2026</em></p>
+      <p><em>Last updated: December 12, 2026</em></p>
       <p>
         This policy explains what information {site.name} ({site.url}) collects when you visit the site and how it is used.
       </p>
@@ -29,11 +29,24 @@ export default function Privacy() {
         governed by their own privacy policies.
       </p>
       <p>
+        We also use Google AdSense. Google and its partners use cookies to show ads based on your visits to this site and
+        other sites on the internet. Google&apos;s use of advertising cookies lets it and its partners serve ads to you based on
+        those visits. You can opt out of personalised advertising in{" "}
+        <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google&apos;s Ads Settings</a>, and read how
+        Google uses data from sites that use its services at{" "}
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+          policies.google.com/technologies/partner-sites
+        </a>
+        . You can also opt out of some third-party vendors&apos; personalised ads at{" "}
+        <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer">aboutads.info</a>.
+      </p>
+      <p>
         You can block or delete cookies in your browser settings. Doing so may affect how some ads are shown.
       </p>
       <h2>Analytics</h2>
       <p>
-        We may use analytics tools to understand which pages are popular. These tools collect anonymous usage data.
+        We use Vercel Web Analytics to understand which pages are popular. It collects anonymous, aggregated usage data and
+        does not use cookies.
       </p>
       <h2>External links</h2>
       <p>Our articles link to other websites, such as the sources of leaks. We are not responsible for their content or privacy practices.</p>

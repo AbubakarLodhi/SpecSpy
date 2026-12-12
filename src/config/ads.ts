@@ -9,6 +9,9 @@
 const env = (value: string | undefined, fallback: string) => value ?? fallback;
 
 export const adsConfig = {
+  /** Google AdSense publisher ID (also in public/ads.txt). Empty = AdSense off. */
+  adsenseClient: env(process.env.NEXT_PUBLIC_ADSENSE_CLIENT, "ca-pub-1667330780315419"),
+
   /** Banner units: the 'key' from each banner's atOptions. */
   banners: {
     "728x90": env(process.env.NEXT_PUBLIC_ADSTERRA_BANNER_728X90, "e624a02e283810e7317291cf059a614e"),

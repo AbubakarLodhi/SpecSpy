@@ -4,7 +4,7 @@ export const site = {
   description:
     "SpecSpy tracks the latest phones, laptops and smartwatches: full specs, side-by-side comparisons, leaks, rumors and launch dates.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://specspy.live").replace(/\/$/, ""),
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@specspy.live",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "a.blodhi000@gmail.com",
 };
 
 export function absoluteUrl(path: string) {
