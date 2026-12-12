@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
 import { preconnect } from "react-dom";
 import { adsConfig } from "@/config/ads";
 import { LeaderboardAd } from "@/components/ads/AdBanner";
@@ -29,7 +30,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: { type: "website", siteName: site.name, url: "/", locale: "en_US" },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true, "max-image-preview": "large" },
+  robots: {
+    index: true,
+    follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   // Google Search Console → "HTML tag" method: put the content="..." value here via env.
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
@@ -92,6 +100,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Script key={src} src={src} strategy="afterInteractive" data-cfasync="false" />
         ))}
         </CurrencyProvider>
+        {/* Vercel Web Analytics: privacy-friendly visitor counts (enable it in the Vercel dashboard). */}
+        <Analytics />
       </body>
     </html>
   );
