@@ -9,8 +9,11 @@ const apple = "Apple";
 const samsung = "Samsung";
 const google = "Google";
 const xiaomi = "Xiaomi";
+const huawei = "Huawei";
 
 export const deviceImages: Record<string, DeviceImage> = {
+  "huawei-pura-x-max": { src: "/images/devices/huawei-pura-x-max.jpg", width: 1200, height: 600, fit: "contain", alt: "Huawei Pura X Max folded in the hand and unfolded", credit: huawei, sourceUrl: "https://consumer.huawei.com/en/phones/pura-x-max/" },
+  "huawei-watch-air": { src: "/images/devices/huawei-watch-air.jpg", width: 900, height: 858, fit: "contain", alt: "Huawei Watch Air in silver and gold", credit: huawei, sourceUrl: "https://consumer.huawei.com/en/wearables/watch-air/" },
   "apple-iphone-18-pro": { src: "/images/devices/iphone-18-pro-2up.jpg", width: 1200, height: 630, alt: "Apple iPhone 18 Pro", credit: apple, sourceUrl: "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/" },
   "apple-iphone-18-pro-max": { src: "/images/devices/iphone-18-pro-2up.jpg", width: 1200, height: 630, alt: "Apple iPhone 18 Pro and iPhone 18 Pro Max", credit: apple, sourceUrl: "https://www.apple.com/newsroom/2026/09/apple-debuts-iphone-18-pro-and-iphone-18-pro-max/" },
   "apple-iphone-duo": { src: "/images/devices/iphone-duo.jpg", width: 1200, height: 630, alt: "Apple iPhone Duo foldable, unfolded", credit: apple, sourceUrl: "https://www.apple.com/iphone-duo/" },

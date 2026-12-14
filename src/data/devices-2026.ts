@@ -639,4 +639,67 @@ export const devices2026: Device[] = [
     summary:
       "Xiaomi's compact 2026 flagship: a 6.4-inch 120Hz AMOLED, Snapdragon 8 Elite Gen 6, two 200MP Leica cameras and a 7,250 mAh battery with 100W charging, from ¥5,499 in China.",
   },
+  {
+    // consumer.huawei.com/en/phones/pura-x-max/specs/ (launched 2026-12-10, Istanbul)
+    slug: "huawei-pura-x-max",
+    name: "Pura X Max",
+    brand: "Huawei",
+    category: "phones",
+    status: "released",
+    releaseDate: "2026-12-10",
+    highlights: {
+      display: '7.7" inner + 5.4" outer OLED, 120Hz',
+      chip: "Not stated by Huawei",
+      ram: "12GB",
+      storage: "256GB / 512GB",
+      battery: "5,300 mAh",
+      mainCamera: "50MP variable aperture",
+      os: "EMUI 16",
+      weight: "229 g",
+    },
+    scores: { batteryMah: 5300, mainCameraMp: 50, refreshHz: 120, chargingW: 66 },
+    specs: [
+      { title: "Display", rows: [["Inner screen", '7.7" OLED, 2584 × 1828, 412 ppi'], ["Outer screen", '5.4" OLED, 1848 × 1264, 412 ppi'], ["Refresh rate", "1–120Hz LTPO (both screens)"], ["Dimming", "1440Hz high-frequency PWM"], ["Colour", "1.07 billion colours, P3"]] },
+      { title: "Performance", rows: [["Chipset", "Not listed on Huawei's spec page"], ["RAM", "12GB"], ["Storage", "256GB / 512GB, no memory card"]] },
+      { title: "Camera", rows: [["Main", "50MP Ultra Lighting, f/1.4–f/4.0 variable aperture, RYYB, OIS"], ["Telephoto", "50MP, f/2.2, 3.5× optical, OIS"], ["Ultra-wide", "12.5MP, f/2.2"], ["Extra", "True-to-Colour camera"], ["Front", "8MP outer + 8MP inner"], ["Video", "Up to 4K"]] },
+      { title: "Battery", rows: [["Capacity", "5,300 mAh (typical)"], ["Wired charging", "66W HUAWEI SuperCharge"], ["Wireless charging", "50W wireless SuperCharge"]] },
+      { title: "Body", rows: [["Folded", "120 × 85 × 11.2 mm"], ["Unfolded", "120 × 166.5 × 5.2 mm"], ["Weight", "229 g"], ["Water resistance", "IP58 / IP59"], ["Colours", "Ice White, Olive Gold, Midnight Black, Bordeaux Red"]] },
+      { title: "Connectivity", rows: [["Network", "5G, single or dual SIM"], ["Wi-Fi", "Wi-Fi 7"], ["Bluetooth", "6.0, LDAC, L2HC"], ["USB", "USB-C 3.1 Gen 1, DisplayPort 1.2"], ["NFC", "Yes"]] },
+      { title: "Software", rows: [["OS at launch", "EMUI 16 (no Google apps)"]] },
+      { title: "Price", rows: [["Global price", "Not listed on Huawei's global site"], ["Pakistan", "Not announced yet"]] },
+    ],
+    pros: ["Wide book-style foldable: 7.7-inch inner screen and a usable 5.4-inch outer screen", "Variable-aperture 50MP main camera plus a 3.5× telephoto", "66W wired and 50W wireless charging, IP58/IP59"],
+    cons: ["No Google apps or Play Store on EMUI 16", "Heavy at 229 g and 11.2 mm thick when folded"],
+    summary:
+      "Huawei's wide book-style foldable: a 7.7-inch inner and 5.4-inch outer 120Hz OLED, a 50MP variable-aperture camera with 3.5× telephoto, and a 5,300 mAh battery with 66W charging.",
+  },
+  {
+    // consumer.huawei.com/en/wearables/watch-air/specs/ (launched 2026-12-10, Istanbul)
+    slug: "huawei-watch-air",
+    name: "Watch Air",
+    brand: "Huawei",
+    category: "watches",
+    status: "released",
+    releaseDate: "2026-12-10",
+    highlights: {
+      display: '1.92" LTPO AMOLED, 3,500 nits',
+      chip: "Not stated by Huawei",
+      battery: "Up to 5 days",
+      os: "Huawei watch OS",
+      weight: "27 g",
+    },
+    scores: { batteryHours: 120 },
+    specs: [
+      { title: "Display", rows: [["Size", '1.92" LTPO 2.0 AMOLED'], ["Resolution", "480 × 408, 328 ppi"], ["Brightness", "Up to 3,500 nits"]] },
+      { title: "Health", rows: [["Sensors", "ECG, optical heart rate, temperature, barometer, accelerometer, gyroscope, magnetometer"], ["Features", "Sleep tracking, stress, arrhythmia and sleep breathing analysis"], ["GPS", "Dual-band GPS and multi-band GNSS"]] },
+      { title: "Battery", rows: [["Battery life", "Up to 5 days typical use (Huawei)"], ["Charging", "Wireless fast charging"]] },
+      { title: "Body", rows: [["Size", "43.1 × 39.2 × 6.9 mm"], ["Weight", "About 27 g without strap"], ["Case", "Titanium alloy"], ["Durability", "5ATM, IP6X"], ["Colours", "Black, White, Beige, Silver, Gold, Green"]] },
+      { title: "Connectivity", rows: [["Bluetooth", "6.0"], ["NFC", "Yes"], ["Calls", "Speaker and microphone"], ["Works with", "Android 9+ and iOS 13+"]] },
+      { title: "Price", rows: [["Global price", "Not listed on Huawei's global site"], ["Pakistan", "Not announced yet"]] },
+    ],
+    pros: ["Very thin 6.9 mm titanium case at only 27 g", "Bright 3,500-nit 1.92-inch AMOLED", "ECG and dual-band GPS in a slim watch"],
+    cons: ["Only up to 5 days of battery, short for a Huawei watch", "Limited third-party apps compared with Apple and Wear OS"],
+    summary:
+      "Huawei's ultra-thin smartwatch: a 6.9 mm, 27 g titanium case with a 1.92-inch 3,500-nit AMOLED, ECG, dual-band GPS and up to 5 days of battery.",
+  },
 ];
