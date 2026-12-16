@@ -85,6 +85,13 @@ export function compareVerdicts(a: Device, b: Device) {
   return out;
 }
 
+/* Small helpers for guide page tables and FAQs. */
+const usd = (d: Device) => (d.priceUsd ? `$${d.priceUsd.toLocaleString("en-US")}` : "—");
+const row = (d: Device, group: string, label: string) =>
+  d.specs.find((g) => g.title === group)?.rows.find(([l]) => l === label)?.[1];
+const qa = (items: ({ q: string; a: string } | false | undefined)[]) => items.filter(Boolean) as { q: string; a: string }[];
+const UPDATED = "2026-12-16";
+
 /* ---------- "Best" lists: /best/<slug> ---------- */
 
 export type BestList = {
@@ -104,21 +111,64 @@ export type BestList = {
 export const bestLists: BestList[] = [
   {
     slug: "best-flagship-phones",
-    title: "Best Flagship Phones",
-    description: "The most powerful phones you can buy right now, ranked by launch date with full specs.",
+    title: "Best Flagship Phones (2026): Top Phones Compared",
+    seoTitle: "Best Flagship Phones 2026: Specs and Prices",
+    description:
+      "The best flagship phones of 2026 compared: iPhone 18 Pro, Galaxy S26 Ultra, Pixel 11 Pro, Xiaomi 18 and more, with chips, cameras, batteries and prices.",
+    updated: UPDATED,
     pick: () => devicesIn("phones").filter((d) => d.status === "released"),
-    reason: (d) => `${d.highlights.chip}, ${d.highlights.display}, ${d.highlights.battery}`,
+    reason: (d) => `${d.highlights.chip} · ${d.highlights.display}`,
+    intro: (list) => [
+      `These are the ${list.length} released phones on SpecSpy, newest first. Each one is listed with its chip, display and launch price, so you can quickly see what you get for the money.`,
+      "Not sure which to pick? iPhones suit people who already use a Mac or iPad, Pixels have the cleanest Android software and the longest updates, Samsung's Ultra phones have the most features, and Chinese brands like Xiaomi and OnePlus give the biggest batteries and fastest charging.",
+    ],
+    table: [
+      { label: "Chip", value: (d) => d.highlights.chip },
+      { label: "Battery", value: (d) => d.highlights.battery },
+      { label: "Launch price", value: usd },
+    ],
+    faq: (list) => {
+      const newest = list[0];
+      const priciest = [...list].filter((d) => d.priceUsd).sort((a, b) => b.priceUsd! - a.priceUsd!)[0];
+      const cheapest = [...list].filter((d) => d.priceUsd).sort((a, b) => a.priceUsd! - b.priceUsd!)[0];
+      return qa([
+        newest && { q: "What is the newest flagship phone?", a: `The newest phone on our list is the ${fullName(newest)}, released ${newest.releaseDate}.` },
+        cheapest && { q: "What is the cheapest phone on this list?", a: `The ${fullName(cheapest)} has the lowest launch price here, at ${usd(cheapest)}.` },
+        priciest && { q: "What is the most expensive flagship phone?", a: `The ${fullName(priciest)} launched at ${usd(priciest)}, the highest price on our list.` },
+        { q: "Are these prices the same in Pakistan?", a: "No. We list US launch prices for comparison. Pakistan prices are higher because of PTA tax and import costs; see each phone's spec page for official Pakistan prices where available." },
+      ]);
+    },
   },
+
   {
     slug: "best-phones-under-800",
-    title: "Best Phones Under $800",
-    description: "Great phones that launched at $800 or less, without paying flagship-Ultra prices.",
+    title: "Best Phones Under $800 (2026)",
+    seoTitle: "Best Phones Under $800 in 2026",
+    description:
+      "The best phones under $800 in 2026, sorted by price: great cameras, smooth displays and long software support without paying for an Ultra or Pro Max.",
+    updated: UPDATED,
     pick: () =>
       devicesIn("phones")
         .filter((d) => d.priceUsd != null && d.priceUsd <= 800)
         .sort((a, b) => a.priceUsd! - b.priceUsd!),
     reason: (d) => `Launched at $${d.priceUsd} with ${d.highlights.chip}`,
+    intro: (list) => [
+      `You don't need to spend $1,200 or more for a great phone. These ${list.length} phones launched at $800 or less, sorted from cheapest to most expensive${list[0] ? `, starting with the ${fullName(list[0])} at ${usd(list[0])}` : ""}.`,
+      "At this price you still get flagship-class chips, good cameras and years of updates. What you usually give up is a telephoto zoom camera, the brightest screens and the fastest charging.",
+    ],
+    table: [
+      { label: "Launch price", value: usd },
+      { label: "Chip", value: (d) => d.highlights.chip },
+      { label: "Battery", value: (d) => d.highlights.battery },
+    ],
+    faq: (list) =>
+      qa([
+        list[0] && { q: "What is the cheapest good phone in 2026?", a: `The cheapest phone on this list is the ${fullName(list[0])}, which launched at ${usd(list[0])}.` },
+        { q: "Is a phone under $800 good enough?", a: "Yes for most people. Phones in this range handle social media, games, photos and video well. Spend more only if you want a zoom camera, a bigger screen or the longest battery life." },
+        { q: "What do these phones cost in Pakistan?", a: "Prices in Pakistan are higher than US prices because of PTA tax and import duties. Check each phone's spec page for official Pakistan prices where available." },
+      ]),
   },
+
   {
     slug: "best-battery-life-phones",
     title: "Best Battery Life Phones (2026): Biggest Batteries Ranked",
@@ -173,29 +223,94 @@ export const bestLists: BestList[] = [
   },
   {
     slug: "best-camera-phones",
-    title: "Best Camera Phones",
-    description: "Phones with the most capable camera systems, from 200MP sensors to 5× telephoto lenses.",
+    title: "Best Camera Phones (2026): Zoom, Night and Portrait",
+    seoTitle: "Best Camera Phones 2026: Ranked and Compared",
+    description:
+      "The best camera phones of 2026 with telephoto zoom, ranked by main camera resolution: Xiaomi 18, Galaxy S26 Ultra, Pixel 11 Pro, iPhone 18 Pro and more.",
+    updated: UPDATED,
     pick: () =>
       devicesIn("phones")
         .filter((d) => d.specs.some((g) => g.title === "Camera" && g.rows.some(([l]) => l === "Telephoto")))
         .sort((a, b) => (b.scores.mainCameraMp ?? 0) - (a.scores.mainCameraMp ?? 0)),
     reason: (d) =>
       d.specs.find((g) => g.title === "Camera")!.rows.map(([l, v]) => `${l}: ${v}`).slice(0, 3).join(" · "),
+    intro: (list) => [
+      `Every phone here has a telephoto (zoom) camera, which is the biggest difference between a good camera phone and a great one. We rank them by main camera resolution${list[0] ? `, led by the ${fullName(list[0])} with a ${list[0].scores.mainCameraMp}MP main sensor` : ""}.`,
+      "Megapixels are only part of the story. Sensor size, zoom range and image processing matter just as much, which is why Pixels and iPhones take excellent photos with 48–50MP cameras. Check the zoom column if you shoot concerts, sports or wildlife.",
+    ],
+    table: [
+      { label: "Main", value: (d) => (d.scores.mainCameraMp ? `${d.scores.mainCameraMp}MP` : "—") },
+      { label: "Telephoto", value: (d) => (row(d, "Camera", "Telephoto") ?? "—").split(",").slice(0, 2).join(",") },
+    ],
+    faq: (list) =>
+      qa([
+        list[0] && { q: "Which phone has the highest-resolution camera?", a: `The ${fullName(list[0])} has the highest-resolution main camera on our list at ${list[0].scores.mainCameraMp}MP.` },
+        { q: "Is a 200MP camera better than 50MP?", a: "Not automatically. More megapixels help with cropping and detail in good light, but sensor size and processing decide low-light and portrait quality." },
+        { q: "Do I need a telephoto camera?", a: "If you often zoom in on people, pets, sports or buildings, yes. A real telephoto lens keeps zoomed photos sharp, while digital zoom quickly loses detail." },
+      ]),
   },
+
   {
     slug: "best-smartwatches",
-    title: "Best Smartwatches",
-    description: "The best smartwatches for iPhone and Android, compared on battery, health features and price.",
+    title: "Best Smartwatches (2026) for iPhone and Android",
+    seoTitle: "Best Smartwatches 2026: Apple, Samsung, Google",
+    description:
+      "The best smartwatches of 2026 for iPhone and Android: Apple Watch Series 12 and Ultra 4, Galaxy Watch 9, Pixel Watch 5, Huawei Watch Air and more, with battery life and prices.",
+    updated: UPDATED,
     pick: () => devicesIn("watches"),
     reason: (d) => `${d.highlights.battery}, ${d.highlights.chip}`,
+    intro: (list) => [
+      `We compare ${list.length} smartwatches from Apple, Samsung, Google and Huawei on battery life, health features and price.`,
+      "The most important rule: Apple Watches only work with iPhones. Samsung and Google watches work with Android phones, and Huawei watches work with both Android and iPhone.",
+    ],
+    table: [
+      { label: "Battery", value: (d) => d.highlights.battery },
+      { label: "Works with", value: (d) => (d.brand === "Apple" ? "iPhone" : d.brand === "Huawei" ? "Android, iPhone" : "Android") },
+      { label: "Launch price", value: usd },
+    ],
+    faq: (list) => {
+      const apple = list.find((d) => d.brand === "Apple");
+      const cheapest = [...list].filter((d) => d.priceUsd).sort((a, b) => a.priceUsd! - b.priceUsd!)[0];
+      return qa([
+        apple && { q: "What is the best smartwatch for iPhone?", a: `An Apple Watch, such as the ${fullName(apple)}, works best with an iPhone. Huawei watches also connect to iPhones but with fewer features.` },
+        { q: "What is the best smartwatch for Android?", a: "Samsung Galaxy Watch and Google Pixel Watch models run Wear OS and work best with Android phones, especially Samsung and Pixel phones." },
+        cheapest && { q: "What is the cheapest smartwatch on this list?", a: `The ${fullName(cheapest)} has the lowest launch price here, at ${usd(cheapest)}.` },
+        { q: "Can an Apple Watch work with an Android phone?", a: "No. Apple Watch needs an iPhone to set up and use." },
+      ]);
+    },
   },
+
   {
     slug: "best-laptops",
-    title: "Best Laptops",
-    description: "The best laptops to buy right now for students, office work and creators, ranked with key specs, battery life and prices in Pakistan.",
+    title: "Best Laptops (2026): MacBook, Dell XPS and Galaxy Book",
+    seoTitle: "Best Laptops 2026: MacBook, XPS and Galaxy Book",
+    description:
+      "The best laptops of 2026 compared: MacBook Air M5, MacBook Pro M6, Dell XPS 14 and Galaxy Book6 Ultra, with chips, battery life and launch prices.",
+    updated: UPDATED,
     pick: () => devicesIn("laptops"),
-    reason: (d) => `${d.highlights.chip}, ${d.highlights.ram} RAM, ${d.highlights.battery}`,
+    reason: (d) => `${d.highlights.chip} · ${d.highlights.battery}`,
+    intro: (list) => {
+      const cheapest = [...list].filter((d) => d.priceUsd).sort((a, b) => a.priceUsd! - b.priceUsd!)[0];
+      return [
+        `We compare ${list.length} premium laptops on chip, battery life and price${cheapest ? `, starting at ${usd(cheapest)} for the ${fullName(cheapest)}` : ""}.`,
+        "For students and everyday work, a MacBook Air gives the best battery life for the money. For video editing and heavy work, look at the MacBook Pro. If you need Windows, the Dell XPS 14 and Galaxy Book6 Ultra are the premium picks.",
+      ];
+    },
+    table: [
+      { label: "Chip", value: (d) => d.highlights.chip },
+      { label: "Battery", value: (d) => d.highlights.battery },
+      { label: "Launch price", value: usd },
+    ],
+    faq: (list) => {
+      const cheapest = [...list].filter((d) => d.priceUsd).sort((a, b) => a.priceUsd! - b.priceUsd!)[0];
+      return qa([
+        cheapest && { q: "What is the cheapest laptop on this list?", a: `The ${fullName(cheapest)} launched at ${usd(cheapest)}, the lowest price here.` },
+        { q: "Which laptop is best for students?", a: "A MacBook Air is the easiest recommendation: it is light, silent and lasts all day. Choose a Windows laptop if your course needs Windows-only software." },
+        { q: "MacBook or Windows laptop?", a: "MacBooks lead on battery life and build quality. Windows laptops like the Dell XPS 14 and Galaxy Book6 Ultra are better if you need Windows apps or games." },
+      ]);
+    },
   },
+
 ];
 
 export function getBestList(slug: string) {

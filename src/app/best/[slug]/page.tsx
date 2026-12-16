@@ -55,7 +55,7 @@ export default async function BestPage({ params }: PageProps<"/best/[slug]">) {
             <thead>
               <tr className="text-left text-muted">
                 <th className="p-3">#</th>
-                <th className="p-3">Phone</th>
+                <th className="p-3">{list[0]?.category === "laptops" ? "Laptop" : list[0]?.category === "watches" ? "Watch" : "Phone"}</th>
                 {b.table.map((c) => (
                   <th key={c.label} className="p-3">{c.label}</th>
                 ))}
