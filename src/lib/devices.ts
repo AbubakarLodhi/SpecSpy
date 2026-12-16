@@ -93,6 +93,12 @@ export type BestList = {
   description: string;
   pick: () => Device[];
   reason: (d: Device) => string;
+  /** Optional extras for richer guide pages. */
+  seoTitle?: string;
+  updated?: string;
+  intro?: (list: Device[]) => string[];
+  table?: { label: string; value: (d: Device) => string }[];
+  faq?: (list: Device[]) => { q: string; a: string }[];
 };
 
 export const bestLists: BestList[] = [
@@ -115,13 +121,55 @@ export const bestLists: BestList[] = [
   },
   {
     slug: "best-battery-life-phones",
-    title: "Phones With the Best Battery Life",
-    description: "Phones ranked by battery capacity, so you can get through a full day and more.",
+    title: "Best Battery Life Phones (2026): Biggest Batteries Ranked",
+    seoTitle: "Best Battery Life Phones 2026: Ranked by mAh",
+    description:
+      "The phones with the best battery life in 2026, ranked by official battery capacity, with charging speeds and Pakistan prices. Xiaomi 18, OnePlus 13, Pixel 11 Pro XL and more.",
+    updated: "2026-12-16",
     pick: () =>
       devicesIn("phones")
         .filter((d) => d.scores.batteryMah)
         .sort((a, b) => b.scores.batteryMah! - a.scores.batteryMah!),
     reason: (d) => `${d.highlights.battery}${d.scores.chargingW ? `, ${d.scores.chargingW}W charging` : ""}`,
+    intro: (list) => {
+      const [a, b] = list;
+      return [
+        `Want a phone that lasts all day and then some? We ranked every phone on SpecSpy by its official battery capacity. ${a ? `${fullName(a)} leads with ${a.scores.batteryMah!.toLocaleString("en-US")} mAh` : ""}${b ? `, ahead of ${fullName(b)} at ${b.scores.batteryMah!.toLocaleString("en-US")} mAh` : ""}.`,
+        "Bigger batteries usually mean longer screen time, but capacity is not the whole story. Chip efficiency, screen size and software matter too, which is why iPhones often last longer than their mAh suggests. We also list charging speed, because a fast top-up can matter as much as a big battery.",
+      ];
+    },
+    table: [
+      { label: "Battery", value: (d) => `${d.scores.batteryMah!.toLocaleString("en-US")} mAh` },
+      { label: "Charging", value: (d) => (d.scores.chargingW ? `${d.scores.chargingW}W` : "—") },
+    ],
+    faq: (list) => {
+      const top = list[0];
+      const fastest = [...list].filter((d) => d.scores.chargingW).sort((a, b) => b.scores.chargingW! - a.scores.chargingW!)[0];
+      const pixel = list.find((d) => d.brand === "Google");
+      const samsung = list.find((d) => d.brand === "Samsung");
+      return [
+        top && {
+          q: "Which phone has the best battery life in 2026?",
+          a: `By official capacity, the ${fullName(top)} has the biggest battery on our list at ${top.scores.batteryMah!.toLocaleString("en-US")} mAh${top.scores.chargingW ? `, with ${top.scores.chargingW}W charging` : ""}.`,
+        },
+        fastest && {
+          q: "Which phone charges the fastest?",
+          a: `Among these phones, the ${fullName(fastest)} supports the fastest wired charging at ${fastest.scores.chargingW}W.`,
+        },
+        pixel && {
+          q: "Which Google Pixel has the best battery?",
+          a: `The ${fullName(pixel)} has the largest Pixel battery we list, at ${pixel.scores.batteryMah!.toLocaleString("en-US")} mAh.`,
+        },
+        samsung && {
+          q: "Which Samsung phone has the best battery?",
+          a: `The ${fullName(samsung)} leads Samsung's phones on our list with a ${samsung.scores.batteryMah!.toLocaleString("en-US")} mAh battery.`,
+        },
+        {
+          q: "Does a bigger mAh number always mean longer battery life?",
+          a: "Not always. Capacity is a good guide, but the chip, screen size, refresh rate and software also affect real battery life. Use mAh to compare phones of a similar size and price.",
+        },
+      ].filter(Boolean) as { q: string; a: string }[];
+    },
   },
   {
     slug: "best-camera-phones",

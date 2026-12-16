@@ -21,13 +21,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/best/[slug]">): Promise<Metadata> {
   const b = getBestList((await params).slug);
   if (!b) return {};
-  return { title: b.title, description: b.description, alternates: { canonical: `/best/${b.slug}` } };
+  return { title: b.seoTitle ?? b.title, description: b.description, alternates: { canonical: `/best/${b.slug}` } };
 }
 
 export default async function BestPage({ params }: PageProps<"/best/[slug]">) {
   const b = getBestList((await params).slug);
   if (!b) notFound();
   const list = b.pick();
+  const intro = b.intro?.(list) ?? [];
+  const faq = b.faq?.(list) ?? [];
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6">
@@ -37,8 +39,44 @@ export default async function BestPage({ params }: PageProps<"/best/[slug]">) {
         title={b.title}
         description={b.description}
       >
-        <Stats items={[["devices ranked", list.length]]} />
+        <Stats items={[["devices ranked", list.length], ...(b.updated ? ([["updated", b.updated]] as [string, string][]) : [])]} />
       </PageHeader>
+      {intro.length > 0 && (
+        <div className="mb-6 space-y-3 text-[15px] leading-relaxed">
+          {intro.map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+        </div>
+      )}
+      {b.table && list.length > 0 && (
+        <div className="mb-6 overflow-x-auto rounded-lg bg-surface shadow-sm">
+          <table className="w-full text-sm">
+            <caption className="sr-only">{b.title}: quick comparison</caption>
+            <thead>
+              <tr className="text-left text-muted">
+                <th className="p-3">#</th>
+                <th className="p-3">Phone</th>
+                {b.table.map((c) => (
+                  <th key={c.label} className="p-3">{c.label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {list.map((d, i) => (
+                <tr key={d.slug} className="border-t border-black/5 dark:border-white/10">
+                  <td className="p-3">{i + 1}</td>
+                  <td className="p-3">
+                    <Link href={`/specs/${d.slug}`} className="font-semibold hover:text-accent">{fullName(d)}</Link>
+                  </td>
+                  {b.table!.map((c) => (
+                    <td key={c.label} className="p-3 whitespace-nowrap">{c.value(d)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       <LeaderboardAd />
       {list.length ? (
         <ol className="space-y-4">
@@ -75,7 +113,29 @@ export default async function BestPage({ params }: PageProps<"/best/[slug]">) {
       ) : (
         <p className="text-muted">No devices match this list yet.</p>
       )}
+      {faq.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-3 text-xl font-bold">Frequently asked questions</h2>
+          <div className="space-y-3">
+            {faq.map((f) => (
+              <details key={f.q} className="rounded-lg bg-surface p-4 shadow-sm">
+                <summary className="cursor-pointer font-semibold">{f.q}</summary>
+                <p className="mt-2 text-sm">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
       <NativeAd />
+      {faq.length > 0 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          }}
+        />
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",

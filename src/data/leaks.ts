@@ -131,11 +131,11 @@ export const leaks: LeakTracker[] = [
     expectedDate: "Spring 2027",
     expectedDateIsExact: false,
     summary:
-      "Apple is reported to have moved the standard iPhone 18 to spring 2027, separate from the iPhone 18 Pro. Leaks point to a 6.3-inch 120Hz OLED, the 2 nm A20 chip and dual 48MP cameras. Apple has not confirmed it.",
-    updatedAt: "2026-12-09",
+      "Apple is reported to have moved the standard iPhone 18 to spring 2027, separate from the iPhone 18 Pro. Bloomberg's Mark Gurman expects it among Apple's first launches of 2027. Leaks point to a 6.3-inch 120Hz OLED, the 2 nm A20 chip and dual 48MP cameras. Apple has not confirmed it.",
+    updatedAt: "2026-12-16",
     expectations: [
-      { label: "Launch", value: "Spring 2027 (March or April), alongside the iPhone 18e and iPhone Air 2", confidence: "likely" },
-      { label: "Display", value: "6.3-inch OLED, 1.5K resolution, 120Hz", confidence: "rumor" },
+      { label: "Launch", value: "Early 2027 (February to April), alongside the iPhone 18e; iPhone Air 2 may come later", confidence: "likely" },
+      { label: "Display", value: "6.3-inch OLED, 1.5K resolution, 120Hz (one leaker says it may be dimmer than the iPhone 17 to cut costs)", confidence: "rumor" },
       { label: "Chipset", value: "Apple A20 (2 nm)", confidence: "likely" },
       { label: "Cameras", value: "Dual 48MP rear cameras", confidence: "rumor" },
       { label: "Battery", value: "Bigger than the iPhone 17 (no capacity given)", confidence: "rumor" },
@@ -143,10 +143,22 @@ export const leaks: LeakTracker[] = [
     ],
     timeline: [
       {
+        date: "2026-12-07",
+        title: "Gurman: iPhone 18 among Apple's first 2027 launches",
+        body: "Bloomberg's Mark Gurman says Apple's first new products of 2027 should be the iPhone 18e and iPhone 18, with a new entry-level iPad, MacBook Neo and MacBook Air. He describes the iPhone 18 as mostly an iPhone 17 with the new A20 chip. The iPhone Air 2 may follow later.",
+        source: { name: "MacRumors (via Bloomberg's Mark Gurman)", url: "https://macrumors.com/2026/12/07/apples-first-new-products-of-2027-rumored" },
+      },
+      {
         date: "2026-11-03",
         title: "Spring 2027 launch and first specs leak",
         body: "Tipster Digital Chat Station says Apple is targeting March or April 2027 for the iPhone 18, iPhone 18e and iPhone Air 2. The iPhone 18 is said to get a 6.3-inch 1.5K 120Hz OLED, the 2 nm A20 chip, dual 48MP cameras and a bigger battery, with a price rise but no figure.",
         source: { name: "Gagadget (via Digital Chat Station)", url: "https://gagadget.com/en/732726-base-iphone-18-leak-spring-2027-launch-2nm-chip-higher-price/" },
+      },
+      {
+        date: "2026-04-22",
+        title: "Leaker: standard iPhone 18 may be downgraded to cut costs",
+        body: "Weibo leaker Fixed Focus Digital claims Apple will cut costs on the standard iPhone 18, bringing it closer to the iPhone 18e, most likely with a less bright screen and a cut-down A20 chip. This comes from a single source and has not been confirmed.",
+        source: { name: "MacRumors (via Fixed Focus Digital)", url: "https://macrumors.com/2026/04/22/leaker-apple-downgrade-iphone-18-two-ways/" },
       },
     ],
   },
