@@ -32,14 +32,15 @@ export const leaks: LeakTracker[] = [
     expectedDate: "February 2027",
     expectedDateIsExact: false,
     summary:
-      "Samsung's next Ultra is tipped for a February 2027 Unpacked with a Snapdragon 8 Elite Extreme Gen 6, a brighter 3,000-nit display, a bigger battery of about 5,700 mAh, 60W charging and a higher price. The dedicated 3× camera may be dropped. Samsung has not confirmed anything yet.",
-    updatedAt: "2026-12-10",
+      "Samsung's next Ultra is tipped for a February 2027 Unpacked with a Snapdragon 8 Elite Extreme Gen 6, a brighter 3,000-nit display, a bigger battery of about 5,700 mAh, 60W charging and a higher price. The dedicated 3× camera may be dropped, and the latest leaks say RAM and storage stay on LPDDR5X and UFS 4.0. Samsung has not confirmed anything yet.",
+    updatedAt: "2026-12-19",
     expectations: [
       { label: "Launch", value: "Galaxy Unpacked, February 2027 (January also rumoured)", confidence: "likely" },
       { label: "Line-up", value: "Galaxy S27, S27+, a new S27 Pro and S27 Ultra", confidence: "rumor" },
       { label: "Chipset", value: "Snapdragon 8 Elite Extreme Gen 6 (Exynos 2700 possible in some markets)", confidence: "likely" },
-      { label: "Display", value: "About 6.9-inch QHD+, up to 3,000 nits (S26 Ultra: 2,600), with a hardware-improved Privacy Display", confidence: "rumor" },
-      { label: "Size", value: "163.76 × 78.25 × 7.97 mm (from CAD-based dummies), S Pen kept", confidence: "rumor" },
+      { label: "Display", value: "About 6.9-inch QHD+, up to 3,000 nits (S26 Ultra: 2,600), with a Privacy Display about 40% brighter in privacy mode", confidence: "rumor" },
+      { label: "Size", value: "163.76 × 78.25 × 7.97 mm, 12.53 mm at the 4.56 mm camera bump (CAD-based), S Pen kept", confidence: "rumor" },
+      { label: "Memory and storage", value: "LPDDR5X RAM and UFS 4.0 storage, same as the S26 Ultra (earlier LPDDR6 rumours now disputed)", confidence: "rumor" },
       { label: "Main camera", value: "200MP", confidence: "likely" },
       { label: "3× telephoto", value: "Dropped; 3× zoom cropped from the 200MP main sensor instead. Laser autofocus may also go", confidence: "likely" },
       { label: "5× telephoto", value: "New 200MP sensor, or 50MP (reports disagree)", confidence: "rumor" },
@@ -49,6 +50,18 @@ export const leaks: LeakTracker[] = [
       { label: "Price", value: "Higher than the S26 Ultra: €1,650 in Greece; about $1,399 rumoured in the US", confidence: "rumor" },
     ],
     timeline: [
+      {
+        date: "2026-12-18",
+        title: "No LPDDR6 or UFS 5.0, and a brighter Privacy Display",
+        body: "Ice Universe claims the whole S27 range, Ultra included, keeps LPDDR5X RAM and UFS 4.0 storage, contradicting a November rumour of LPDDR6 on the 512GB Ultra. The same leaker says Privacy Display 2.0 is about 40% brighter in privacy mode than on the S26 Ultra.",
+        source: { name: "Notebookcheck (via Ice Universe)", url: "https://www.notebookcheck.net/Galaxy-S27-Ultra-may-not-get-LPDDR6-or-UFS-5-0-after-all-new-leaks-suggest.1482595.0.html" },
+      },
+      {
+        date: "2026-12-17",
+        title: "Camera bump measured at 4.56 mm",
+        body: "Ice Universe says the camera island rises 2.36 mm and the lens rings another 2.20 mm. On a 7.97 mm body, that makes the phone 12.53 mm thick at the cameras.",
+        source: { name: "SamMobile (via Ice Universe)", url: "https://www.sammobile.com/news/samsung-galaxy-s27-ultra-camera-bump-size-leak/" },
+      },
       {
         date: "2026-12-07",
         title: "3,000-nit display and a \"virtual\" 3× zoom",

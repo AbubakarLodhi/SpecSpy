@@ -48,6 +48,7 @@ export const devices2026: Device[] = [
     category: "phones",
     status: "released",
     releaseDate: "2026-03-11",
+    priceUsd: 1099.99, // US launch price, 256GB; raised to $1,199.99 in October 2026
     highlights: {
       display: '6.7" QHD+ AMOLED, 120Hz',
       chip: "Snapdragon 8 Elite Gen 5 for Galaxy",
@@ -321,6 +322,7 @@ export const devices2026: Device[] = [
     category: "watches",
     status: "released",
     releaseDate: "2026-09-18",
+    priceUsd: 399, // Apple Newsroom, Sept 2026: 42mm GPS
     highlights: {
       display: "42mm / 46mm wide-angle OLED",
       chip: "Apple S11",
@@ -554,7 +556,7 @@ export const devices2026: Device[] = [
     priceUsd: 2449.99, // Samsung US Newsroom, 23 Feb 2026 (announced at $2,499.99 in January)
     highlights: {
       display: '16" Dynamic AMOLED 2X, 120Hz',
-      chip: "Intel Core Ultra Series 3 + RTX 5060/5070",
+      chip: "Intel Core Ultra Series 3, Arc B390 or RTX 5060/5070",
       ram: "16GB – 64GB",
       storage: "512GB – 2TB SSD",
       battery: "Up to 30 hours video",
@@ -564,15 +566,20 @@ export const devices2026: Device[] = [
     scores: { batteryHours: 30, refreshHz: 120 },
     specs: [
       { title: "Display", rows: [["Size", '16" touch, anti-reflective'], ["Type", "Dynamic AMOLED 2X"], ["Resolution", "2880 × 1800"], ["Refresh rate", "30–120Hz adaptive"], ["Brightness", "500 nits SDR / 1,000 nits peak HDR"]] },
-      { title: "Performance", rows: [["Processor", "Intel Core Ultra 7 / X7 / 9 / X9 Series 3 (Intel Evo), NPU up to 50 TOPS"], ["Graphics", "NVIDIA GeForce RTX 5060 or 5070, 8GB GDDR7"], ["Memory", "16GB, 32GB or 64GB LPDDR5X"], ["Storage", "512GB, 1TB or 2TB SSD plus expansion slot"]] },
+      { title: "Performance", rows: [["Processor", "Intel Core Ultra 7 / X7 / 9 / X9 Series 3 (Intel Evo), NPU up to 50 TOPS"], ["Graphics", "Intel Arc B390 (base model) or NVIDIA GeForce RTX 5060 / 5070, 8GB GDDR7"], ["Memory", "16GB, 32GB or 64GB LPDDR5X"], ["Storage", "512GB, 1TB or 2TB SSD plus expansion slot"]] },
       { title: "Battery", rows: [["Capacity", "80.2 Wh"], ["Battery life", "Up to 30 hours video playback"], ["Charging", "Up to 63% in 30 minutes"]] },
       { title: "Ports", rows: [["Ports", "2× Thunderbolt 4, USB-A, HDMI 2.1, SD card, headphone jack"], ["Wireless", "Wi-Fi 7, Bluetooth 5.4"]] },
       { title: "Body", rows: [["Weight", "1.89 kg (with RTX graphics)"], ["Thickness", "15.4 mm"], ["Audio", "Six speakers, Dolby Atmos"]] },
-      { title: "Price", rows: [["US price", "$2,449.99 at US launch (announced at $2,499.99 in January 2026)"]] },
+      { title: "Price", rows: [
+        ["US launch price", "$2,449.99 (announced at $2,499.99 in January 2026)"],
+        ["US list price now", "$2,899.99 (Core Ultra X7, Arc B390, 32GB, 1TB); $3,799.99 with RTX 5070"],
+        ["Holiday deals", "Base model $2,149.99 and RTX 5070 model $2,799.99 at Samsung.com (Nov–Dec 2026)"],
+        ["Pakistan", "No official Pakistan price yet; only the cheaper Galaxy Book6 has launched there"],
+      ] },
     ],
-    pros: ["NVIDIA RTX 50-series graphics in a thin body", "Big 16-inch 120Hz AMOLED display", "Plenty of ports, including HDMI 2.1 and USB-A"],
-    cons: ["Expensive", "Heavier than most 14-inch laptops"],
-    summary: "Samsung's 2026 flagship laptop: a 16-inch 120Hz AMOLED display, Intel Core Ultra Series 3 with RTX 5060 or 5070 graphics and up to 30 hours of video, from $2,449.99.",
+    pros: ["NVIDIA RTX 50-series graphics in a thin body", "Big 16-inch 120Hz AMOLED display", "Plenty of ports, including HDMI 2.1 and USB-A", "Often $750–$1,000 off at Samsung.com"],
+    cons: ["List price has risen since launch", "Base model has Intel Arc graphics, not RTX", "Heavier than most 14-inch laptops"],
+    summary: "Samsung's 2026 flagship laptop: a 16-inch 120Hz AMOLED display, Intel Core Ultra Series 3 with Arc B390 or RTX 5060/5070 graphics and up to 30 hours of video. It launched at $2,449.99; holiday deals brought the base model to $2,149.99.",
   },
 
   {
