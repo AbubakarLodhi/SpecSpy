@@ -16,7 +16,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Cover, Icons, Panel, SectionTitle } from "@/components/Cover";
 import { Phone3D } from "@/components/Phone3D";
-import { pkPrice, priceInfo, publishedPrice } from "@/lib/price";
+import { marketPkPrice, pkPrice, priceInfo, publishedPrice } from "@/lib/price";
 import { LocalPriceRow, PriceStat } from "@/components/currency/Price";
 import { deviceOptions } from "@/lib/options";
 import { DeviceRow, StatusBadge } from "@/components/DeviceCard";
@@ -64,6 +64,7 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
 
   const name = fullName(d);
   const pk = pkPrice(d);
+  const market = marketPkPrice(d);
   const published = publishedPrice(d);
   const cat = categoryInfo(d.category);
   const comparisons = comparisonsFor(d).slice(0, 8);
@@ -82,6 +83,8 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
           `What is the price of the ${name} in Pakistan?`,
           pk.official
             ? `The official price of the ${name} in Pakistan is ${pk.text} (${pk.note}). Prices can change with offers and storage options.`
+            : market
+            ? `${d.brand} does not sell the ${name} officially in Pakistan. ${market.sourceName} lists it at ${market.text} (${market.note}), checked ${formatDate(market.checked)}. Converted from the US price, it would cost about ${pk.text.replace("≈ ", "")} before PTA tax. Non-PTA phones need PTA tax paid before they work on local networks.`
             : `There is no official Pakistan price yet. Converted from the US price, the ${name} costs about ${pk.text.replace("≈ ", "")}. Shop prices in Pakistan are usually higher because of PTA tax and import duties.`,
         ] as [string, string]]
       : []),
@@ -177,6 +180,19 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
                           ) : (
                             pk.note
                           )}
+                        </span>
+                      </td>
+                    </tr>
+                  )}
+                  {market && (
+                    <tr className="border-b border-border">
+                      <th scope="row" className="w-36 sm:w-44 bg-chip/60 px-4 py-2.5 text-left font-semibold align-top">Shop price in Pakistan</th>
+                      <td className="px-4 py-2.5">
+                        <span className="font-semibold">{market.text}</span>
+                        <span className="block text-xs text-muted">
+                          {market.note}, via{" "}
+                          <a href={market.sourceUrl} target="_blank" rel="nofollow noopener" className="underline hover:text-accent">{market.sourceName}</a>
+                          {" "}({formatDate(market.checked)}). Not sold officially in Pakistan.
                         </span>
                       </td>
                     </tr>

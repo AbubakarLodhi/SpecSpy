@@ -230,6 +230,7 @@ export const devices2026: Device[] = [
     category: "phones",
     status: "released",
     releaseDate: "2026-08-20",
+    priceUsd: 1299,
     highlights: {
       display: '6.8" LTPO OLED, 120Hz',
       chip: "Google Tensor G6",

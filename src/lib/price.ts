@@ -28,6 +28,25 @@ export const officialPkPrices: Record<string, { amount: number; note: string; so
   },
 };
 
+/**
+ * Shop prices in Pakistan for phones the brand does not sell officially there
+ * (e.g. Google Pixel). Taken from a named Pakistani source; shown as a shop price, never as official.
+ */
+export const marketPkPrices: Record<string, { amount: number; note: string; sourceName: string; sourceUrl: string; checked: string }> = {
+  "google-pixel-11-pro": {
+    amount: 345000,
+    note: "12GB/256GB, PTA-approved",
+    sourceName: "ProPakistani",
+    sourceUrl: "https://propakistani.pk/price/google-pixel-11-pro/",
+    checked: "2026-12-19",
+  },
+};
+
+export function marketPkPrice(d: Device) {
+  const m = marketPkPrices[d.slug];
+  return m ? { ...m, text: `Rs ${m.amount.toLocaleString("en-US")}` } : null;
+}
+
 const fmt = (n: number) => `Rs ${n.toLocaleString("en-US")}`;
 
 export type PkPrice = {
