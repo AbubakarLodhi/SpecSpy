@@ -170,19 +170,25 @@ export const leaks: LeakTracker[] = [
     expectedDate: "Spring 2027",
     expectedDateIsExact: false,
     summary:
-      "Google's next budget Pixel is expected in spring 2027 with the same Tensor G6 chip as the Pixel 11, 8GB of RAM and a 6.3-inch display. Price has not leaked. Google has not confirmed anything.",
-    updatedAt: "2026-12-09",
+      "Google's next budget Pixel showed up early on a JB Hi-Fi store display in Australia, listing the Tensor G6 chip, 8GB of RAM, a 6.3-inch 3,300-nit screen and over 36 hours of battery life. Launch is expected in early 2027. Price has not leaked, and Google has not confirmed anything.",
+    updatedAt: "2026-12-19",
     expectations: [
-      { label: "Launch", value: "Spring 2027 (February or March expected)", confidence: "likely" },
+      { label: "Launch", value: "Early 2027 (February or March expected)", confidence: "likely" },
       { label: "Chipset", value: "Google Tensor G6 with Titan M3 security chip (up from Tensor G4)", confidence: "likely" },
       { label: "RAM", value: "8GB", confidence: "likely" },
-      { label: "Display", value: "6.3-inch 1080p, 60–120Hz, up to 3,350 nits", confidence: "rumor" },
-      { label: "Battery", value: "4,870 mAh minimum (about 5,000 mAh typical)", confidence: "rumor" },
-      { label: "Cameras", value: "New front camera; rear cameras not known yet", confidence: "rumor" },
+      { label: "Display", value: "6.3-inch Actua, 60–120Hz, up to 3,300 nits (3,350 in an earlier leak)", confidence: "likely" },
+      { label: "Battery", value: "Over 36 hours claimed (Pixel 10a: 30+ hours); 4,870 mAh minimum rumoured", confidence: "likely" },
+      { label: "Cameras", value: "Upgraded selfie camera with autofocus; smaller, rounded rear camera housing; rear sensors not known", confidence: "likely" },
       { label: "Colours", value: "Black, silver, green and purple", confidence: "rumor" },
       { label: "Price", value: "Reports range from $559 to $599, up from the Pixel 10a's $499 (not reliable yet)", confidence: "rumor" },
     ],
     timeline: [
+      {
+        date: "2026-12-18",
+        title: "Store display leaks the specs",
+        body: "A Reddit user spotted the unannounced Pixel 11a on an interactive display at a JB Hi-Fi store in Australia. The material lists the Tensor G6 with a claimed 60% speed boost, 8GB of RAM, a 6.3-inch Actua display at up to 3,300 nits, over 36 hours of battery life and an autofocus selfie camera. No price was shown, and the phone was not in stock.",
+        source: { name: "Android Authority", url: "https://www.androidauthority.com/google-pixel-11a-retail-leak-specs-3748143/" },
+      },
       {
         date: "2026-11-24",
         title: "CAD renders show the design",
