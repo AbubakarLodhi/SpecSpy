@@ -36,7 +36,8 @@ export const adsConfig = {
    * after it becomes interactive. Remove a line to switch that unit off.
    */
   siteScripts: [
-    "https://abscloud.org/1/9c78ad6e212206334280fab55473aa19",
-    "https://bauval.org/14/5e753ea8a3a45329a700e9936b5c63df",
-  ],
+    // Popunder and Social Bar switched off on 2026-12-20 while AdSense reviews the site.
+    // "https://abscloud.org/1/9c78ad6e212206334280fab55473aa19",
+    // "https://bauval.org/14/5e753ea8a3a45329a700e9936b5c63df",
+  ] as string[],
 };

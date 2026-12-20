@@ -56,8 +56,43 @@ export function allComparisons() {
   return pairs;
 }
 
+/** How close two devices are: price gap when both have one, otherwise release-date gap. */
+function rivalDistance(a: Device, b: Device) {
+  if (a.priceUsd && b.priceUsd) return Math.abs(Math.log(a.priceUsd / b.priceUsd));
+  const days = Math.abs(Date.parse(a.releaseDate) - Date.parse(b.releaseDate)) / 864e5;
+  return 0.5 + days / 365;
+}
+
+const RIVALS_PER_DEVICE = 3;
+let featuredCache: Set<string> | null = null;
+
+/**
+ * Comparisons worth indexing: each device paired with its closest rivals in price
+ * (or release date). The rest stay reachable but are noindexed, so the site
+ * isn't judged on hundreds of near-identical template pages.
+ */
+export function featuredComparisonSlugs() {
+  if (featuredCache) return featuredCache;
+  const set = new Set<string>();
+  for (const d of allDevices()) {
+    devicesIn(d.category)
+      .filter((x) => x.slug !== d.slug)
+      .sort((x, y) => rivalDistance(d, x) - rivalDistance(d, y))
+      .slice(0, RIVALS_PER_DEVICE)
+      .forEach((x) => set.add(compareSlug(d.slug, x.slug)));
+  }
+  return (featuredCache = set);
+}
+
+export function isFeaturedComparison(slug: string) {
+  return featuredComparisonSlugs().has(slug);
+}
+
+/** A device's comparisons, closest rivals first. */
 export function comparisonsFor(device: Device) {
-  return allComparisons().filter((p) => p.a.slug === device.slug || p.b.slug === device.slug);
+  return allComparisons()
+    .filter((p) => p.a.slug === device.slug || p.b.slug === device.slug)
+    .sort((x, y) => Number(isFeaturedComparison(y.slug)) - Number(isFeaturedComparison(x.slug)));
 }
 
 /** Simple, honest verdict lines based on numbers we actually have. */

@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { Device } from "@/data/types";
 import {
   allComparisons,
+  isFeaturedComparison,
   categoryInfo,
   compareVerdicts,
   comparisonsFor,
@@ -44,6 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/compare/[pair]">)
     ),
     description: clip(`${fullName(a)} vs ${fullName(b)}: compare ${a.category === "laptops" ? "display, chip, memory, battery life, weight" : a.category === "watches" ? "display, chip, health sensors, battery life" : "display, chip, cameras, battery, charging"} and price side by side, and see which one is better for you.`),
     alternates: { canonical: `/compare/${canonical}` },
+    ...(isFeaturedComparison(canonical) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 

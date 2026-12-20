@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { allComparisons, allDevices, bestLists } from "@/lib/devices";
+import { allComparisons, allDevices, bestLists, isFeaturedComparison } from "@/lib/devices";
 import { allArticles } from "@/lib/articles";
 import { leaks } from "@/data/leaks";
 import { absoluteUrl } from "@/lib/site";
@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...allArticles().map((a) => ({ url: absoluteUrl(`/news/${a.slug}`), lastModified: a.updated ?? a.date, priority: 0.8 })),
     ...leaks.map((l) => ({ url: absoluteUrl(`/leaks/${l.slug}`), lastModified: l.updatedAt, changeFrequency: "daily" as const, priority: 0.9 })),
     ...allDevices().map((d) => ({ url: absoluteUrl(`/specs/${d.slug}`), priority: 0.7 })),
-    ...allComparisons().map((p) => ({ url: absoluteUrl(`/compare/${p.slug}`), priority: 0.6 })),
+    ...allComparisons().filter((p) => isFeaturedComparison(p.slug)).map((p) => ({ url: absoluteUrl(`/compare/${p.slug}`), priority: 0.6 })),
     ...bestLists.map((b) => ({ url: absoluteUrl(`/best/${b.slug}`), changeFrequency: "weekly" as const, priority: 0.7 })),
   ];
 }
