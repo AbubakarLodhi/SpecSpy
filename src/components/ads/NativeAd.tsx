@@ -47,7 +47,7 @@ export function NativeAd() {
   }
   return (
     <aside className={empty ? "hidden" : "my-8"} aria-label="Sponsored">
-      <p className="text-[11px] uppercase tracking-wide text-muted mb-1">Sponsored</p>
+      <p className="text-[11px] uppercase tracking-wide text-muted mb-1">Advertisement</p>
       <div ref={ref} />
     </aside>
   );
