@@ -13,6 +13,8 @@ import {
   parseCompareSlug,
 } from "@/lib/devices";
 import { absoluteUrl, formatDate } from "@/lib/site";
+import { getGuide } from "@/lib/guides";
+import { GuideSection } from "@/components/GuideSection";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Cover, Icons, Panel, SectionTitle } from "@/components/Cover";
@@ -78,6 +80,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
   const { a, b } = parsed;
   const verdicts = compareVerdicts(a, b);
   const groups = mergedRows(a, b);
+  const guide = getGuide("compare", pair);
   const more = [...comparisonsFor(a), ...comparisonsFor(b)]
     .filter((p) => p.slug !== pair)
     .filter((p, i, arr) => arr.findIndex((x) => x.slug === p.slug) === i)
@@ -127,6 +130,8 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
           </ul>
         </Panel>
       )}
+
+      {guide && <GuideSection guide={guide} />}
 
       <LeaderboardAd className="my-0" />
 

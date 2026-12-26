@@ -1,7 +1,7 @@
 import type { Guide } from "@/lib/guides";
 import { formatDate } from "@/lib/site";
 
-/** Hand-written buying advice for a spec or leak page (see lib/guides.ts). */
+/** Hand-written buying advice for a spec, leak or compare page (see lib/guides.ts). */
 export function GuideSection({ guide }: { guide: Guide }) {
   return (
     <section className="rounded-lg bg-surface p-5 shadow-sm sm:p-6">
