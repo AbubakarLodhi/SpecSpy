@@ -75,6 +75,12 @@
 .prose-article th, .prose-article td { white-space: nowrap; }
 .prose-article td:first-child, .prose-article th:first-child { white-space: normal; min-width: 7rem; }
 .prose-article th, .prose-article td { border: 1px solid var(--border); padding: 0.5em 0.75em; text-align: left; }
+/* Guide tables are small: wrap the cells on phones so every column is visible. */
+@media (max-width: 640px) {
+  .guide-article table { display: table; font-size: 0.8rem; line-height: 1.5; }
+  .guide-article th, .guide-article td { white-space: normal; padding: 0.5em; }
+  .guide-article td:first-child, .guide-article th:first-child { min-width: 0; }
+}
 
 /* =====================================================================
    Motion & animation

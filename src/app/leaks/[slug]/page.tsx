@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { leaks } from "@/data/leaks";
 import Link from "next/link";
 import { getDevice } from "@/lib/devices";
+import { getGuide } from "@/lib/guides";
+import { GuideSection } from "@/components/GuideSection";
 import type { LeakConfidence } from "@/data/types";
 import { absoluteUrl, formatDate, site } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -46,6 +48,7 @@ const badge: Record<LeakConfidence, string> = {
 export default async function LeakPage({ params }: PageProps<"/leaks/[slug]">) {
   const l = getLeak((await params).slug);
   if (!l) notFound();
+  const guide = getGuide("leaks", l.slug);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
@@ -86,6 +89,12 @@ export default async function LeakPage({ params }: PageProps<"/leaks/[slug]">) {
           ))}
         </div>
       </section>
+
+      {guide && (
+        <div className="mt-6">
+          <GuideSection guide={guide} />
+        </div>
+      )}
 
       <RectangleAd />
 

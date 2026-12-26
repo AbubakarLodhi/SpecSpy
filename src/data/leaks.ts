@@ -33,7 +33,7 @@ export const leaks: LeakTracker[] = [
     expectedDateIsExact: false,
     summary:
       "Samsung's next Ultra is tipped for a February 2027 Unpacked with a Snapdragon 8 Elite Extreme Gen 6, a brighter 3,000-nit display, a bigger battery of about 5,700 mAh, 60W charging and a higher price. The dedicated 3× camera may be dropped, and the latest leaks say RAM and storage stay on LPDDR5X and UFS 4.0. Samsung has not confirmed anything yet.",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-26",
     expectations: [
       { label: "Launch", value: "Galaxy Unpacked, February 2027 (January also rumoured)", confidence: "likely" },
       { label: "Line-up", value: "Galaxy S27, S27+, a new S27 Pro and S27 Ultra", confidence: "rumor" },
@@ -47,7 +47,7 @@ export const leaks: LeakTracker[] = [
       { label: "Selfie camera", value: "16MP, up from 12MP", confidence: "rumor" },
       { label: "Battery", value: "About 5,700 mAh (5,534 mAh rated in a China 3C listing), up from 5,000 mAh", confidence: "likely" },
       { label: "Charging", value: "60W wired, 25W wireless", confidence: "likely" },
-      { label: "Price", value: "Higher than the S26 Ultra: €1,650 in Greece; about $1,399 rumoured in the US", confidence: "rumor" },
+      { label: "Price", value: "Higher than the S26 Ultra: €1,650 in Greece; $1,499 in the latest US leak (earlier rumour: $1,399)", confidence: "rumor" },
     ],
     timeline: [
       {
@@ -184,7 +184,7 @@ export const leaks: LeakTracker[] = [
     expectedDateIsExact: false,
     summary:
       "Google's next budget Pixel showed up early on a JB Hi-Fi store display in Australia, listing the Tensor G6 chip, 8GB of RAM, a 6.3-inch 3,300-nit screen and over 36 hours of battery life. Launch is expected in early 2027. Price has not leaked, and Google has not confirmed anything.",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-26",
     expectations: [
       { label: "Launch", value: "Early 2027 (February or March expected)", confidence: "likely" },
       { label: "Chipset", value: "Google Tensor G6 with Titan M3 security chip (up from Tensor G4)", confidence: "likely" },

@@ -11,6 +11,8 @@ import {
   getDevice,
 } from "@/lib/devices";
 import { articlesForDevice } from "@/lib/articles";
+import { getGuide } from "@/lib/guides";
+import { GuideSection } from "@/components/GuideSection";
 import { absoluteUrl, formatDate } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
@@ -70,6 +72,7 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
   const comparisons = comparisonsFor(d).slice(0, 8);
   const related = devicesIn(d.category).filter((x) => x.slug !== d.slug).slice(0, 5);
   const articles = articlesForDevice(d.slug).slice(0, 3);
+  const guide = getGuide("specs", d.slug);
 
   const faqs: [string, string][] = [
     [
@@ -215,6 +218,8 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
               </table>
             </div>
           </Panel>
+
+          {guide && <GuideSection guide={guide} />}
 
           <InContentAd className="my-0" />
 
