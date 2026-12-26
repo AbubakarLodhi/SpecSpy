@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { allComparisons, categories, devicesIn, fullName } from "@/lib/devices";
+import { allComparisons, categories, fullName, isFeaturedComparison } from "@/lib/devices";
 import { deviceOptions } from "@/lib/options";
 import { CompareTool } from "@/components/CompareTool";
 import { CompareCard } from "@/components/CompareCard";
@@ -20,8 +20,7 @@ const SHOWN = 12;
 
 export default function CompareIndex() {
   const pairs = allComparisons();
-  const newest = new Set(devicesIn("phones").slice(0, 6).map((d) => d.slug));
-  const featured = pairs.filter((p) => newest.has(p.a.slug) && newest.has(p.b.slug)).slice(0, 6);
+  const featured = pairs.filter((p) => p.a.category === "phones" && isFeaturedComparison(p.slug)).slice(0, 6);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6 space-y-6">

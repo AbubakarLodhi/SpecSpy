@@ -63,36 +63,46 @@ function rivalDistance(a: Device, b: Device) {
   return 0.5 + days / 365;
 }
 
-const RIVALS_PER_DEVICE = 3;
-let featuredCache: Set<string> | null = null;
-
 /**
- * Comparisons worth indexing: each device paired with its closest rivals in price
- * (or release date). The rest stay reachable but are noindexed, so the site
- * isn't judged on hundreds of near-identical template pages.
+ * The only comparisons Google may index. The other pairs stay reachable but are
+ * noindexed and left out of the sitemap, so the site isn't judged on hundreds of
+ * near-identical template pages. Add a pair here when people start searching for it.
  */
-export function featuredComparisonSlugs() {
-  if (featuredCache) return featuredCache;
-  const set = new Set<string>();
-  for (const d of allDevices()) {
-    devicesIn(d.category)
-      .filter((x) => x.slug !== d.slug)
-      .sort((x, y) => rivalDistance(d, x) - rivalDistance(d, y))
-      .slice(0, RIVALS_PER_DEVICE)
-      .forEach((x) => set.add(compareSlug(d.slug, x.slug)));
-  }
-  return (featuredCache = set);
-}
+const featuredComparisons = new Set([
+  // Most seen in Search Console, 7–24 December 2026 (highest first)
+  "samsung-galaxy-s25-vs-samsung-galaxy-s25-ultra",
+  "apple-iphone-17e-vs-apple-iphone-18-pro-max",
+  "google-pixel-11-pro-vs-samsung-galaxy-s25",
+  "apple-iphone-16-pro-vs-apple-iphone-18-pro",
+  "apple-iphone-18-pro-vs-xiaomi-18",
+  "apple-macbook-air-13-m4-vs-apple-macbook-pro-14-m6",
+  "apple-iphone-16-pro-vs-apple-iphone-duo",
+  "apple-iphone-16-pro-vs-apple-iphone-18-pro-max",
+  "apple-macbook-air-13-m5-vs-apple-macbook-pro-m5-pro-max",
+  "apple-iphone-18-pro-max-vs-xiaomi-18",
+  "google-pixel-11-vs-samsung-galaxy-s25",
+  "apple-macbook-air-13-m5-vs-apple-macbook-pro-14-m6",
+  "apple-iphone-18-pro-max-vs-samsung-galaxy-s25-ultra",
+  "apple-watch-series-10-vs-apple-watch-ultra-4",
+  "apple-iphone-18-pro-vs-samsung-galaxy-s26-plus",
+  "apple-iphone-16-vs-apple-iphone-18-pro-max",
+  "google-pixel-11-pro-vs-samsung-galaxy-s25-ultra",
+  "google-pixel-watch-5-vs-samsung-galaxy-watch-7",
+  // Direct rivals among current flagships
+  "apple-iphone-18-pro-max-vs-samsung-galaxy-s26-ultra",
+  "google-pixel-11-pro-vs-samsung-galaxy-s26-ultra",
+]);
 
 export function isFeaturedComparison(slug: string) {
-  return featuredComparisonSlugs().has(slug);
+  return featuredComparisons.has(slug);
 }
 
-/** A device's comparisons, closest rivals first. */
+/** A device's comparisons: featured ones first, then closest rivals. */
 export function comparisonsFor(device: Device) {
+  const distance = (p: { a: Device; b: Device }) => rivalDistance(p.a, p.b);
   return allComparisons()
     .filter((p) => p.a.slug === device.slug || p.b.slug === device.slug)
-    .sort((x, y) => Number(isFeaturedComparison(y.slug)) - Number(isFeaturedComparison(x.slug)));
+    .sort((x, y) => Number(isFeaturedComparison(y.slug)) - Number(isFeaturedComparison(x.slug)) || distance(x) - distance(y));
 }
 
 /** Simple, honest verdict lines based on numbers we actually have. */

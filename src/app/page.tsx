@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { allDevices, allComparisons, bestLists, categories, devicesIn, fullName, categoryInfo } from "@/lib/devices";
+import { allDevices, allComparisons, bestLists, categories, devicesIn, fullName, categoryInfo, isFeaturedComparison } from "@/lib/devices";
 import { allArticles } from "@/lib/articles";
 import { leaks } from "@/data/leaks";
 import { formatDate } from "@/lib/site";
@@ -21,9 +21,8 @@ export default function Home() {
   const phones = devicesIn("phones");
   const articles = allArticles();
   const pairs = allComparisons();
-  // Prefer comparisons between the newest phones.
-  const newest = new Set(phones.slice(0, 6).map((d) => d.slug));
-  const hotPairs = pairs.filter((p) => newest.has(p.a.slug) && newest.has(p.b.slug));
+  // Link to the comparisons Google may index.
+  const hotPairs = pairs.filter((p) => p.a.category === "phones" && isFeaturedComparison(p.slug));
   const valuePhones = phones.filter((d) => d.priceUsd).sort((a, b) => a.priceUsd! - b.priceUsd!).slice(0, 4);
 
   return (
