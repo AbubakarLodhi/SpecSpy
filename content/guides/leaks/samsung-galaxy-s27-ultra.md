@@ -1,6 +1,6 @@
 ---
 title: "Galaxy S27 Ultra: wait for it or buy the S26 Ultra?"
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 
 **Short answer:** wait if battery life and charging speed matter most to you. If you use zoom a lot or want the better price, the S26 Ultra still makes sense, and it could get cheaper once the S27 Ultra arrives.
@@ -25,7 +25,7 @@ updated: "2026-12-26"
 Samsung hasn't announced a date, and reports disagree:
 
 - **Early January 2027**, according to the tipster Lanzuk.
-- **February 2027**, according to the Greek site Techmaniacs, with sales later that month.
+- **February 2027**, according to the Greek site Techmaniacs, with sales later that month. Leaker [Evan Blass](https://www.sammobile.com/news/galaxy-s27-ultra-colors-and-launch-timeframe-leak/) also said February on 26 December.
 
 The S26 series was announced on 25 February 2026 and reached shops on 11 March. No invitations had been reported by mid-December, so **February looks more likely** to us.
 

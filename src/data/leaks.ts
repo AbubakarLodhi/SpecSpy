@@ -33,13 +33,14 @@ export const leaks: LeakTracker[] = [
     expectedDateIsExact: false,
     summary:
       "Samsung's next Ultra is tipped for a February 2027 Unpacked with a Snapdragon 8 Elite Extreme Gen 6, a brighter 3,000-nit display, a bigger battery of about 5,700 mAh, 60W charging and a higher price. The dedicated 3× camera may be dropped, and the latest leaks say RAM and storage stay on LPDDR5X and UFS 4.0. Samsung has not confirmed anything yet.",
-    updatedAt: "2026-12-26",
+    updatedAt: "2026-12-28",
     expectations: [
       { label: "Launch", value: "Galaxy Unpacked, February 2027 (January also rumoured)", confidence: "likely" },
       { label: "Line-up", value: "Galaxy S27, S27+, a new S27 Pro and S27 Ultra", confidence: "rumor" },
       { label: "Chipset", value: "Snapdragon 8 Elite Extreme Gen 6 (Exynos 2700 possible in some markets)", confidence: "likely" },
       { label: "Display", value: "About 6.9-inch QHD+, up to 3,000 nits (S26 Ultra: 2,600), with a Privacy Display about 40% brighter in privacy mode", confidence: "rumor" },
       { label: "Size", value: "163.76 × 78.25 × 7.97 mm, 12.53 mm at the 4.56 mm camera bump (CAD-based), S Pen kept", confidence: "rumor" },
+      { label: "Colours", value: "Aqua Blue, Blue Black, Cream, Pink Vanilla and Raspberry", confidence: "rumor" },
       { label: "Memory and storage", value: "LPDDR5X RAM and UFS 4.0 storage, same as the S26 Ultra (earlier LPDDR6 rumours now disputed)", confidence: "rumor" },
       { label: "Main camera", value: "200MP", confidence: "likely" },
       { label: "3× telephoto", value: "Dropped; 3× zoom cropped from the 200MP main sensor instead. Laser autofocus may also go", confidence: "likely" },
@@ -50,6 +51,12 @@ export const leaks: LeakTracker[] = [
       { label: "Price", value: "Higher than the S26 Ultra: €1,650 in Greece; $1,499 in the latest US leak (earlier rumour: $1,399)", confidence: "rumor" },
     ],
     timeline: [
+      {
+        date: "2026-12-26",
+        title: "Five colours leak, and Unpacked tipped for February again",
+        body: "Evan Blass lists five S27 Ultra colours: Aqua Blue, Blue Black, Cream, Pink Vanilla and Raspberry. Asked about Galaxy Unpacked, the leaker replied that it is planned for February, without giving a day. SamMobile thinks Raspberry may be sold only on Samsung.com. Samsung has not confirmed any of this.",
+        source: { name: "SamMobile (via Evan Blass)", url: "https://www.sammobile.com/news/galaxy-s27-ultra-colors-and-launch-timeframe-leak/" },
+      },
       {
         date: "2026-12-18",
         title: "No LPDDR6 or UFS 5.0, and a brighter Privacy Display",

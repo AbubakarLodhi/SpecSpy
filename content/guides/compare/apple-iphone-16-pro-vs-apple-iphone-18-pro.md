@@ -30,7 +30,7 @@ The 18 Pro also adds a vapour chamber to control heat. That helps in long gaming
 
 The 18 Pro launched here at **[Rs 563,999](https://www.phoneworld.com.pk/iphone-18-pro-series-launches-in-pakistan-with-prices-starting-at-rs-563999/)** for 256GB, PTA-approved. The 16 Pro is two years old, so most units for sale now are used or non-PTA. We couldn't find a reliable current price for a new PTA-approved one.
 
-**Try this first:** if a weak battery is your only problem, a new battery costs far less than a new phone. Check yours in *Settings → Battery → Battery Health*. Apple suggests thinking about a replacement when it falls below 80%.
+**Try this first:** if a weak battery is your only problem, a new battery costs far less than a new phone. Check yours in *Settings → Battery → Battery Health*. Below 80% is a common point to think about replacing it.
 
 ### Upgrade to the 18 Pro if
 

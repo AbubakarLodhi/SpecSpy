@@ -87,11 +87,11 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
               <span>{a.readingMinutes} min read</span>
             </div>
             <LeaderboardAd />
-            <div className="prose-article" dangerouslySetInnerHTML={{ __html: first }} />
+            <div className="prose-article guide-article" dangerouslySetInnerHTML={{ __html: first }} />
             {second && (
               <>
                 <RectangleAd />
-                <div className="prose-article" dangerouslySetInnerHTML={{ __html: second }} />
+                <div className="prose-article guide-article" dangerouslySetInnerHTML={{ __html: second }} />
               </>
             )}
             <NativeAd />
