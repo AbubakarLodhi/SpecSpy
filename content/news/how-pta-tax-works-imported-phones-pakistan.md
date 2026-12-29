@@ -3,6 +3,7 @@ title: "How PTA Tax Works on Imported Phones in Pakistan (2026 Guide)"
 seoTitle: "How PTA Tax Works on Imported Phones (2026 Guide)"
 description: "A plain-English guide to PTA tax in Pakistan: what you pay, why passport is cheaper than CNIC, how FBR values your phone, and how to register it on DIRBS step by step."
 date: "2026-12-21"
+updated: "2026-12-29"
 type: "guide"
 devices: []
 author: "SpecSpy Team"
@@ -72,12 +73,12 @@ Things to know:
 
 ## How to register your phone on DIRBS
 
-1. **Find your IMEI.** Dial \*#06#. Dual-SIM phones have two IMEIs, and both are registered together.
-2. **Open DIRBS.** Go to the official PTA DIRBS website (dirbs.pta.gov.pk) or dial **\*8484#** from a local SIM.
-3. **Enter your details.** Choose passport or CNIC, enter the number, and enter your IMEI(s).
-4. **Get your PSID.** FBR calculates the tax and gives you a **Payment Slip ID (PSID)** showing the exact amount. It is only valid for a few days.
-5. **Pay the PSID.** Pay it through your bank's app, internet banking or at a bank branch, before it expires.
-6. **Wait for approval.** After payment, your IMEI is added to the allowed list and the phone works on any Pakistani network.
+1. **Apply** at dirbs.pta.gov.pk/drs, by dialling **\*8484#**, or at your mobile network's service centre. Enter every IMEI on the phone.
+2. **Get your PSID.** This is the payment slip ID that shows the exact tax. It usually arrives by SMS in one or two days.
+3. **Pay it at a bank branch within 7 days.** PTA's October 2025 FAQ says online banking is currently not available for this tax.
+4. **Wait for approval.** Service usually returns 3 to 4 hours after FBR confirms the payment.
+
+For every screen, the documents you need and fixes for common errors, see [how to register your phone with PTA, step by step](/news/how-to-register-phone-with-pta-step-by-step).
 
 **The PSID is the real number.** Online PTA tax calculators are useful for a rough idea, but they often disagree with each other. The only amount you actually pay is the one on the PSID that DIRBS gives for your own phone.
 
@@ -96,7 +97,7 @@ If the difference is small, the PTA-approved phone is usually the safer buy.
 ## Watch out for scams
 
 - **Pay only through the official PSID.** Never send money to a person or "agent" who promises to register your phone for less.
-- **Ignore fake messages** about cheap PTA tax or "instalment plans" that ask you to pay through a link. FBR has discussed letting people pay the tax in instalments, but check that it is live on the official DIRBS system before trusting any offer.
+- **Ignore fake messages** about cheap PTA tax or "instalment plans" that ask you to pay through a link. There is a real option: since October 2026, FBR lets individuals pay the **sales tax** part in monthly instalments, but you choose it inside DIRBS when you apply, never through a link or an agent.
 - **Be careful with "patched" phones.** Some shops sell non-PTA phones with a changed IMEI so they work without tax. These can be blocked at any time and are illegal.
 
 ## Quick summary

@@ -33,7 +33,7 @@ export const leaks: LeakTracker[] = [
     expectedDateIsExact: false,
     summary:
       "Samsung's next Ultra is tipped for a February 2027 Unpacked with a Snapdragon 8 Elite Extreme Gen 6, a brighter 3,000-nit display, a bigger battery of about 5,700 mAh, 60W charging and a higher price. The dedicated 3× camera may be dropped, and the latest leaks say RAM and storage stay on LPDDR5X and UFS 4.0. Samsung has not confirmed anything yet.",
-    updatedAt: "2026-12-28",
+    updatedAt: "2026-12-29",
     expectations: [
       { label: "Launch", value: "Galaxy Unpacked, February 2027 (January also rumoured)", confidence: "likely" },
       { label: "Line-up", value: "Galaxy S27, S27+, a new S27 Pro and S27 Ultra", confidence: "rumor" },
@@ -51,6 +51,12 @@ export const leaks: LeakTracker[] = [
       { label: "Price", value: "Higher than the S26 Ultra: €1,650 in Greece; $1,499 in the latest US leak (earlier rumour: $1,399)", confidence: "rumor" },
     ],
     timeline: [
+      {
+        date: "2026-12-29",
+        title: "Leaker says 3× photos look worse than the S26 Ultra's",
+        body: "Ice Universe claims the S27 Ultra's 3× photos, which would be cropped from the 200MP main camera, look worse than those from the S26 Ultra's dedicated 3× camera, with smearing, heavy sharpening and visible noise. Samsung could still improve its processing before launch.",
+        source: { name: "International Business Times (via Ice Universe)", url: "https://www.ibtimes.co.uk/samsung-galaxy-s27-ultra-3x-zoom-camera-leak-1841587" },
+      },
       {
         date: "2026-12-26",
         title: "Five colours leak, and Unpacked tipped for February again",
@@ -152,16 +158,23 @@ export const leaks: LeakTracker[] = [
     expectedDateIsExact: false,
     summary:
       "Apple is reported to have moved the standard iPhone 18 to spring 2027, separate from the iPhone 18 Pro. Bloomberg's Mark Gurman expects it among Apple's first launches of 2027. Leaks point to a 6.3-inch 120Hz OLED, the 2 nm A20 chip and dual 48MP cameras. Apple has not confirmed it.",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-29",
     expectations: [
       { label: "Launch", value: "Early 2027 (February to April), alongside the iPhone 18e; iPhone Air 2 may come later", confidence: "likely" },
       { label: "Display", value: "6.3-inch OLED, 1.5K resolution, 120Hz (one leaker says it may be dimmer than the iPhone 17 to cut costs)", confidence: "rumor" },
       { label: "Chipset", value: "Apple A20 (2 nm)", confidence: "likely" },
       { label: "Cameras", value: "Dual 48MP rear cameras", confidence: "rumor" },
+      { label: "Design", value: "Two stacked lenses on a flat glass back, without the iPhone 17's raised camera bump", confidence: "rumor" },
       { label: "Battery", value: "Bigger than the iPhone 17 (no capacity given)", confidence: "rumor" },
       { label: "Price", value: "Expected to rise; no figure leaked", confidence: "rumor" },
     ],
     timeline: [
+      {
+        date: "2026-12-24",
+        title: "Dummy units show a flat back without the camera bump",
+        body: "Sonny Dickson shared a photo of iPhone 18, iPhone 18e and iPhone Air 2 dummy units. The iPhone 18 has two lenses on a flat back instead of the iPhone 17's raised bump, the 18e keeps a single camera, and the Air 2 gains a second one. Dummies only show the expected shape, not the final phone.",
+        source: { name: "Android Headlines (via Sonny Dickson)", url: "https://www.androidheadlines.com/2026/12/apple-iphone-18-dummy-units.html" },
+      },
       {
         date: "2026-12-07",
         title: "Gurman: iPhone 18 among Apple's first 2027 launches",
@@ -220,6 +233,45 @@ export const leaks: LeakTracker[] = [
         title: "Key specs leak: Tensor G6, 8GB RAM",
         body: "A leak lists the Tensor G6 chip, 8GB of RAM, a 6.3-inch 1080p display, a 4,870 mAh battery and a new front camera, in Obsidian, Olive, Frost and Fog.",
         source: { name: "Android Authority (via Mystic Leaks)", url: "https://www.androidauthority.com/pixel-11a-spec-leak-3688924/" },
+      },
+    ],
+  },
+  {
+    slug: "samsung-galaxy-a58",
+    name: "Galaxy A58",
+    brand: "Samsung",
+    category: "phones",
+    expectedDate: "March 2027",
+    expectedDateIsExact: false,
+    summary:
+      "Samsung's next mid-range Galaxy A phone is tipped for March 2027 with a flatter frame and a slightly thicker body. Leaks point to the same Exynos 1680 chip and cameras as the Galaxy A57, while reports disagree on whether the battery grows to 6,000 mAh. Samsung has not confirmed anything yet.",
+    updatedAt: "2026-12-29",
+    expectations: [
+      { label: "Launch", value: "Around March 2027", confidence: "rumor" },
+      { label: "Chipset", value: "Exynos 1680, same as the Galaxy A57", confidence: "rumor" },
+      { label: "Memory and storage", value: "8GB RAM, storage from 128GB", confidence: "rumor" },
+      { label: "Display", value: "About 6.7-inch flat OLED", confidence: "likely" },
+      { label: "Design", value: "Flat frame without the raised Key Island around the buttons; 161.7 × 77.0 × 7.64 mm (CAD-based)", confidence: "likely" },
+      { label: "Rear cameras", value: "50MP main, 12MP ultra-wide and 5MP macro, same as the A57", confidence: "rumor" },
+      { label: "Selfie camera", value: "12MP", confidence: "rumor" },
+      { label: "Battery", value: "6,000 mAh or 5,000 mAh (reports disagree)", confidence: "rumor" },
+      { label: "Charging", value: "45W wired", confidence: "likely" },
+      { label: "Software", value: "Android 17 with One UI 9.5", confidence: "likely" },
+      { label: "Colours", value: "Black, Cream, Light Blue and Deep Green", confidence: "rumor" },
+      { label: "Price", value: "About €600 in Europe", confidence: "rumor" },
+    ],
+    timeline: [
+      {
+        date: "2026-12-24",
+        title: "Deep Green colour leaks",
+        body: "Telegram channel The Cipher Project reports a Deep Green Galaxy A58, alongside Black, Cream and Light Blue. The cheaper Galaxy A38 also appeared in a benchmark listing with 8GB of RAM. Both phones are expected around March 2027.",
+        source: { name: "Android Headlines (via The Cipher Project)", url: "https://www.androidheadlines.com/2026/12/galaxy-a38-8gb-ram-galaxy-a58-deep-green-leak.html" },
+      },
+      {
+        date: "2026-12-07",
+        title: "Renders show a flatter frame and thicker body",
+        body: "CAD-based renders from OnLeaks and Smartphone Checker show the A58 without the raised Key Island around its buttons. It measures 161.7 × 77.0 × 7.64 mm, 0.74 mm thicker than the A57, which could make room for a rumoured 6,000 mAh battery. The report also lists the Exynos 1680 and 8GB of RAM.",
+        source: { name: "SamMobile (via OnLeaks and Smartphone Checker)", url: "https://www.sammobile.com/news/galaxy-a58-images-leak-ditch-key-island-design/" },
       },
     ],
   },

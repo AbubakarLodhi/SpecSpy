@@ -1,6 +1,6 @@
 ---
 title: "Galaxy S27 Ultra: wait for it or buy the S26 Ultra?"
-updated: "2026-12-28"
+updated: "2026-12-29"
 ---
 
 **Short answer:** wait if battery life and charging speed matter most to you. If you use zoom a lot or want the better price, the S26 Ultra still makes sense, and it could get cheaper once the S27 Ultra arrives.
@@ -18,7 +18,7 @@ updated: "2026-12-28"
 
 **The battery is the real upgrade.** Samsung's Ultra phones have stayed at 5,000 mAh since 2020, so about 14% more would be a big change.
 
-**The camera could be a step back.** If the 3× camera goes, those shots would be cropped from the 200MP main camera. That may look fine in daylight, but 3× is a popular distance for portraits, so wait for camera tests before you order.
+**The camera could be a step back.** If the 3× camera goes, those shots would be cropped from the 200MP main camera. Leaker Ice Universe [says these photos look worse](https://www.ibtimes.co.uk/samsung-galaxy-s27-ultra-3x-zoom-camera-leak-1841587) than the S26 Ultra's, though Samsung could still improve them. 3× is a popular distance for portraits, so wait for camera tests before you order.
 
 ### When will it launch?
 
