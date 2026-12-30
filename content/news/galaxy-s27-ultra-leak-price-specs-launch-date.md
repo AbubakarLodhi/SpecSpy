@@ -5,7 +5,7 @@ description: "Leaked prices, a 3,000-nit display, a 5,700 mAh battery, no 3x cam
 date: "2026-12-09"
 type: "leak"
 devices: []
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

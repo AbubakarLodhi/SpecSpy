@@ -5,7 +5,7 @@ description: "Apple's iPhone 18 Pro against Samsung's Galaxy S26 Ultra: display,
 date: "2026-12-09"
 type: "guide"
 devices: ["apple-iphone-18-pro", "samsung-galaxy-s26-ultra"]
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

@@ -5,7 +5,7 @@ description: "Official PTA-approved prices for every iPhone 18 Pro and 18 Pro Ma
 date: "2026-12-09"
 type: "news"
 devices: ["apple-iphone-18-pro", "apple-iphone-18-pro-max"]
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

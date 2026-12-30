@@ -5,7 +5,7 @@ description: "The best phones under Rs 150,000 in Pakistan right now, checked ag
 date: "2026-12-20"
 type: "guide"
 devices: []
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

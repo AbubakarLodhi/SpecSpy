@@ -5,7 +5,7 @@ description: "We compare 2026's top smartwatches from Apple, Samsung and Google 
 date: "2026-12-09"
 type: "guide"
 devices: ["apple-watch-ultra-4", "samsung-galaxy-watch-ultra-2", "google-pixel-watch-5", "samsung-galaxy-watch-9", "apple-watch-series-12"]
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

@@ -5,7 +5,7 @@ description: "Google's December Android Drop adds tap to share beyond Pixel, Gem
 date: "2026-12-09"
 type: "news"
 devices: ["google-pixel-11-pro", "google-pixel-11"]
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { clip, fitTitle } from "@/lib/seo";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allArticles, articleTypeLabel, getArticle } from "@/lib/articles";
 import { getDevice } from "@/lib/devices";
@@ -80,7 +81,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 border-y border-border py-3 text-sm text-muted">
               <span className="flex items-center gap-2">
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-xs font-bold text-white">{a.author.charAt(0)}</span>
-                <b className="text-heading">{a.author}</b>
+                <Link href="/about" rel="author" className="font-bold text-heading hover:text-accent">{a.author}</Link>
               </span>
               <span>{formatDate(a.date)}</span>
               {a.updated && a.updated !== a.date && <span>Updated {formatDate(a.updated)}</span>}
@@ -122,7 +123,7 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
           datePublished: a.date,
           dateModified: a.updated ?? a.date,
           mainEntityOfPage: absoluteUrl(`/news/${a.slug}`),
-          author: { "@type": "Organization", name: a.author, url: absoluteUrl("/about") },
+          author: { "@type": "Person", name: a.author, url: absoluteUrl("/about") },
           publisher: { "@type": "Organization", name: site.name, url: site.url },
         }}
       />

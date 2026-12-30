@@ -5,7 +5,7 @@ description: "Huawei launched the Pura X Max wide foldable and the 6.9 mm Watch 
 date: "2026-12-14"
 type: "news"
 devices: ["huawei-pura-x-max", "huawei-watch-air"]
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

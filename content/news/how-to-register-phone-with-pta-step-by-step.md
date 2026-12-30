@@ -5,7 +5,7 @@ description: "Register an imported phone with PTA yourself: what you need, every
 date: "2026-12-29"
 type: "guide"
 devices: []
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

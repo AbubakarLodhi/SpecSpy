@@ -5,7 +5,7 @@ description: "A 10-minute checklist for buying a used phone in Pakistan: PTA sta
 date: "2026-12-28"
 type: "guide"
 devices: []
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

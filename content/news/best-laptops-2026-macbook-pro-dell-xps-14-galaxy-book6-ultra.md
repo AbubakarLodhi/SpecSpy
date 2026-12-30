@@ -5,7 +5,7 @@ description: "The new MacBook Pro with M6, MacBook Air M5, Dell's redesigned XPS
 date: "2026-12-09"
 type: "guide"
 devices: ["apple-macbook-pro-14-m6", "dell-xps-14-2026", "samsung-galaxy-book6-ultra", "apple-macbook-pro-m5-pro-max", "apple-macbook-air-13-m5"]
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

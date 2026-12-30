@@ -34,7 +34,8 @@ export default function About() {
       </ul>
       <h2>Who we are</h2>
       <p>
-        {site.name} is an independent tech site run by a small team based in Pakistan. We focus on what buyers in Pakistan need:
+        {site.name} is an independent tech site based in Pakistan, run by <strong>{site.author}</strong>, who is
+        responsible for what is published here. We focus on what buyers in Pakistan need:
         official specs, prices in rupees where brands publish them, and honest comparisons of the phones, laptops and watches
         people are actually choosing between.
       </p>

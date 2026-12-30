@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { site } from "./site";
 
 /**
  * Articles live in /content/news/*.md with frontmatter:
@@ -13,7 +14,7 @@ import { marked } from "marked";
  * updated: "2026-12-07"        # optional
  * type: "news"                 # news | leak | guide | review
  * devices: ["samsung-galaxy-s25-ultra"]   # optional, links spec pages
- * author: "SpecSpy Team"
+ * author: "Abubakar Khan Lodhi"   # optional, defaults to site.author
  * draft: false                 # true = hidden on the live site
  * ---
  */
@@ -62,7 +63,7 @@ function load(): Article[] {
         updated: data.updated ? String(data.updated) : undefined,
         type: (data.type ?? "news") as ArticleType,
         devices: (data.devices ?? []) as string[],
-        author: String(data.author ?? "SpecSpy Team"),
+        author: String(data.author ?? site.author),
         html: marked.parse(content, { async: false }) as string,
         readingMinutes: Math.max(1, Math.round(words / 220)),
       };

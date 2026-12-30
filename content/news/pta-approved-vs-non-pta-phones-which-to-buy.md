@@ -5,7 +5,7 @@ description: "Non-PTA phones look much cheaper, but are they? We compare real Ga
 date: "2026-12-24"
 type: "guide"
 devices: ["samsung-galaxy-s26-ultra"]
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 

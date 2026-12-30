@@ -129,7 +129,7 @@ export default async function LeakPage({ params }: PageProps<"/leaks/[slug]">) {
           dateModified: l.updatedAt,
           datePublished: l.timeline.at(-1)?.date ?? l.updatedAt,
           mainEntityOfPage: absoluteUrl(`/leaks/${l.slug}`),
-          author: { "@type": "Organization", name: "SpecSpy Team", url: absoluteUrl("/about") },
+          author: { "@type": "Person", name: site.author, url: absoluteUrl("/about") },
           publisher: { "@type": "Organization", name: site.name, url: site.url },
         }}
       />

@@ -5,7 +5,7 @@ description: "Samsung's 6.9-inch Galaxy S25 Ultra against Apple's 6.3-inch iPhon
 date: "2026-12-06"
 type: "guide"
 devices: ["samsung-galaxy-s25-ultra", "apple-iphone-16-pro"]
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: true
 ---
 

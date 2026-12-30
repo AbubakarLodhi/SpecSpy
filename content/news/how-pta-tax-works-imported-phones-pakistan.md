@@ -6,7 +6,7 @@ date: "2026-12-21"
 updated: "2026-12-29"
 type: "guide"
 devices: []
-author: "SpecSpy Team"
+author: "Abubakar Khan Lodhi"
 draft: false
 ---
 
