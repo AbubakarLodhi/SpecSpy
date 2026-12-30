@@ -9,7 +9,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { DeviceRow } from "@/components/DeviceCard";
 import { ArticleRow } from "@/components/ArticleCard";
 import { Badge, Cover, Icons, Panel, SectionTitle } from "@/components/Cover";
-import { LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
+import { RectangleAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 // Every path is prerendered at build time; opt out of dev-only instant-navigation checks.
@@ -86,7 +86,6 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
               {a.updated && a.updated !== a.date && <span>Updated {formatDate(a.updated)}</span>}
               <span>{a.readingMinutes} min read</span>
             </div>
-            <LeaderboardAd />
             <div className="prose-article guide-article" dangerouslySetInnerHTML={{ __html: first }} />
             {second && (
               <>
@@ -99,7 +98,6 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
         </article>
 
         <aside className="space-y-6 lg:self-stretch">
-          <RectangleAd className="my-0" />
           {devices.length > 0 && (
             <Panel>
               <SectionTitle icon={Icons.star}>In this article</SectionTitle>
@@ -112,7 +110,6 @@ export default async function ArticlePage({ params }: PageProps<"/news/[slug]">)
               <div className="divide-y divide-border">{more.map((m) => <ArticleRow key={m.slug} article={m} />)}</div>
             </Panel>
           )}
-          <SkyscraperAd short />
         </aside>
       </div>
 

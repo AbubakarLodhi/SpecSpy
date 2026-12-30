@@ -11,7 +11,7 @@ import { absoluteUrl, formatDate, site } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Countdown } from "@/components/Countdown";
-import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
+import { RectangleAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 const getLeak = (slug: string) => leaks.find((l) => l.slug === slug);
@@ -75,8 +75,6 @@ export default async function LeakPage({ params }: PageProps<"/leaks/[slug]">) {
         </div>
       </div>
 
-      <LeaderboardAd />
-
       <section>
         <h2 className="text-xl font-bold mb-3">What to expect</h2>
         <div className="rounded-lg bg-surface shadow-sm divide-y divide-border">
@@ -131,6 +129,7 @@ export default async function LeakPage({ params }: PageProps<"/leaks/[slug]">) {
           dateModified: l.updatedAt,
           datePublished: l.timeline.at(-1)?.date ?? l.updatedAt,
           mainEntityOfPage: absoluteUrl(`/leaks/${l.slug}`),
+          author: { "@type": "Organization", name: "SpecSpy Team", url: absoluteUrl("/about") },
           publisher: { "@type": "Organization", name: site.name, url: site.url },
         }}
       />

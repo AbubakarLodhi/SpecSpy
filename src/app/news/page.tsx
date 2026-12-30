@@ -6,7 +6,6 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { DeviceCard } from "@/components/DeviceCard";
 import { Icons, Panel, SectionTitle } from "@/components/Cover";
 import { PageHeader, Stats } from "@/components/PageHeader";
-import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 export const metadata: Metadata = {
@@ -29,7 +28,6 @@ export default function NewsIndex() {
         <Stats items={[["articles", articles.length]]} />
       </PageHeader>
 
-      <LeaderboardAd className="my-0" />
 
       {lead ? (
         <>
@@ -69,7 +67,6 @@ export default function NewsIndex() {
           {allDevices().slice(0, 4).map((d) => <DeviceCard key={d.slug} device={d} />)}
         </div>
       </Panel>
-      <RectangleAd />
       <NativeAd />
     </div>
   );

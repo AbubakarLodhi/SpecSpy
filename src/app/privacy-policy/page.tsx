@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   return (
     <StaticPage title="Privacy Policy" path="/privacy-policy" description="What we collect, how ads work on this site, and your choices.">
-      <p><em>Last updated: December 12, 2026</em></p>
+      <p><em>Last updated: December 30, 2026</em></p>
       <p>
         This policy explains what information {site.name} ({site.url}) collects when you visit the site and how it is used.
       </p>
@@ -21,15 +21,20 @@ export default function Privacy() {
         provider automatically records basic technical information such as your IP address, browser type and the pages you visit.
         If you email us, we keep your email so we can reply.
       </p>
+      <p>
+        To show prices in your local currency, the site checks which country your visit comes from, based on your IP address. We
+        do not store that country. If you pick a currency yourself, your choice is saved only in your own browser.
+      </p>
       <h2>Cookies and advertising</h2>
       <p>
         We show ads from third-party advertising partners, including Adsterra. These partners may use cookies, web beacons
         and similar technologies to show ads, limit how often you see them and measure their performance. They may collect
         information such as your IP address, device type, browser and approximate location. Their use of this information is
-        governed by their own privacy policies.
+        governed by their own privacy policies. You can read{" "}
+        <a href="https://adsterra.com/privacy-policy-managed/" target="_blank" rel="noopener noreferrer">Adsterra&apos;s privacy policy here</a>.
       </p>
       <p>
-        We also use Google AdSense. Google and its partners use cookies to show ads based on your visits to this site and
+        We also work with Google AdSense. When Google ads are shown, third-party vendors, including Google, use cookies to show ads based on your visits to this site and
         other sites on the internet. Google&apos;s use of advertising cookies lets it and its partners serve ads to you based on
         those visits. You can opt out of personalised advertising in{" "}
         <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google&apos;s Ads Settings</a>, and read how

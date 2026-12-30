@@ -7,7 +7,7 @@ import { PageHeader, Stats } from "@/components/PageHeader";
 import { PriceLine } from "@/components/DeviceCard";
 import { JsonLd } from "@/components/JsonLd";
 import { Cover } from "@/components/Cover";
-import { InContentAd, LeaderboardAd } from "@/components/ads/AdBanner";
+import { InContentAd } from "@/components/ads/AdBanner";
 import { Fragment } from "react";
 import { NativeAd } from "@/components/ads/NativeAd";
 
@@ -77,12 +77,11 @@ export default async function BestPage({ params }: PageProps<"/best/[slug]">) {
           </table>
         </div>
       )}
-      <LeaderboardAd />
       {list.length ? (
         <ol className="space-y-4">
           {list.map((d, i) => (
             <Fragment key={d.slug}>
-            {i > 0 && i % 3 === 0 && (
+            {i === 3 && (
               <li aria-hidden>
                 <InContentAd className="my-0" />
               </li>

@@ -23,7 +23,7 @@ import { pkPrice, priceInfo } from "@/lib/price";
 import { LocalPriceRow } from "@/components/currency/Price";
 import { deviceOptions } from "@/lib/options";
 import { CompareTool } from "@/components/CompareTool";
-import { InContentAd, LeaderboardAd } from "@/components/ads/AdBanner";
+import { InContentAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 // Every path is prerendered at build time; opt out of dev-only instant-navigation checks.
@@ -81,6 +81,8 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
   const verdicts = compareVerdicts(a, b);
   const groups = mergedRows(a, b);
   const guide = getGuide("compare", pair);
+  // Pages hidden from search are only spec tables: no ads on them (Google's low-value content rule).
+  const showAds = isFeaturedComparison(pair);
   const more = [...comparisonsFor(a), ...comparisonsFor(b)]
     .filter((p) => p.slug !== pair)
     .filter((p, i, arr) => arr.findIndex((x) => x.slug === p.slug) === i)
@@ -115,8 +117,6 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
         </div>
       </section>
 
-      <InContentAd className="my-0" />
-
       {verdicts.length > 0 && (
         <Panel>
           <SectionTitle icon={Icons.bolt}>Quick verdict</SectionTitle>
@@ -132,8 +132,6 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
       )}
 
       {guide && <GuideSection guide={guide} />}
-
-      <LeaderboardAd className="my-0" />
 
       <Panel>
         <SectionTitle icon={Icons.grid}>Specs side by side</SectionTitle>
@@ -188,7 +186,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
         </div>
       </Panel>
 
-      <InContentAd className="my-0" />
+      {showAds && <InContentAd className="my-0" />}
 
       <div className="grid gap-4 sm:grid-cols-2" data-reveal="">
         {[a, b].map((d) => (
@@ -209,7 +207,7 @@ export default async function ComparePage({ params }: PageProps<"/compare/[pair]
         ))}
       </div>
 
-      <NativeAd />
+      {showAds && <NativeAd />}
 
       <Panel reveal={false}>
         <SectionTitle icon={Icons.compare} href="/compare">Compare other devices</SectionTitle>

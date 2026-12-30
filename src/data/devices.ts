@@ -9,7 +9,9 @@ import { deviceImages } from "./images";
  * (spec page, comparisons, "best" lists, sitemap) is generated from this list.
  *
  * 2026 models live in devices-2026.ts (checked against official pages).
- * The 2024–2025 entries below were written from memory: re-check before relying on them.
+ * The 2024–2025 entries below were checked on 2026-12-30 against Apple, Google, Samsung and
+ * OnePlus pages. Not published by the maker: iPhone RAM and battery mAh, and the Galaxy Watch7
+ * chip name, storage and 40-hour battery figure (not found on Samsung's product page).
  */
 const baseDevices: Device[] = [
   ...devices2026,
@@ -36,7 +38,7 @@ const baseDevices: Device[] = [
       { title: "Display", rows: [["Size", '6.3"'], ["Type", "LTPO Super Retina XDR OLED"], ["Resolution", "2622 × 1206"], ["Refresh rate", "1–120Hz ProMotion"]] },
       { title: "Performance", rows: [["Chipset", "Apple A18 Pro (3 nm)"], ["RAM", "8GB"], ["Storage", "128GB / 256GB / 512GB / 1TB"]] },
       { title: "Camera", rows: [["Main", "48MP Fusion"], ["Ultra-wide", "48MP"], ["Telephoto", "12MP, 5× optical"], ["Front", "12MP"], ["Video", "4K 120fps Dolby Vision"]] },
-      { title: "Battery", rows: [["Capacity", "3,582 mAh"], ["Wireless", "MagSafe, Qi2"]] },
+      { title: "Battery", rows: [["Capacity", "3,582 mAh (not published by Apple)"], ["Wireless", "MagSafe, Qi2"]] },
       { title: "Body", rows: [["Weight", "199 g"], ["Build", "Titanium frame, glass back"], ["Water resistance", "IP68"], ["Port", "USB-C (USB 3)"]] },
       { title: "Software", rows: [["OS at launch", "iOS 18"]] },
     ],
@@ -68,7 +70,7 @@ const baseDevices: Device[] = [
       { title: "Display", rows: [["Size", '6.1"'], ["Type", "Super Retina XDR OLED"], ["Resolution", "2556 × 1179"], ["Refresh rate", "60Hz"]] },
       { title: "Performance", rows: [["Chipset", "Apple A18 (3 nm)"], ["RAM", "8GB"], ["Storage", "128GB / 256GB / 512GB"]] },
       { title: "Camera", rows: [["Main", "48MP Fusion"], ["Ultra-wide", "12MP"], ["Front", "12MP"], ["Video", "4K 60fps Dolby Vision"]] },
-      { title: "Battery", rows: [["Capacity", "3,561 mAh"], ["Wireless", "MagSafe, Qi2"]] },
+      { title: "Battery", rows: [["Capacity", "3,561 mAh (not published by Apple)"], ["Wireless", "MagSafe, Qi2"]] },
       { title: "Body", rows: [["Weight", "170 g"], ["Build", "Aluminium frame, glass back"], ["Water resistance", "IP68"], ["Port", "USB-C (USB 2)"]] },
       { title: "Software", rows: [["OS at launch", "iOS 18"]] },
     ],
@@ -120,7 +122,7 @@ const baseDevices: Device[] = [
       display: '6.2" AMOLED, 120Hz',
       chip: "Snapdragon 8 Elite for Galaxy",
       ram: "12GB",
-      storage: "128GB / 256GB",
+      storage: "128GB / 256GB / 512GB",
       battery: "4,000 mAh",
       mainCamera: "50MP",
       os: "Android 15, One UI 7",
@@ -129,7 +131,7 @@ const baseDevices: Device[] = [
     scores: { batteryMah: 4000, mainCameraMp: 50, refreshHz: 120, chargingW: 25 },
     specs: [
       { title: "Display", rows: [["Size", '6.2"'], ["Type", "Dynamic AMOLED 2X"], ["Resolution", "2340 × 1080 (FHD+)"], ["Refresh rate", "1–120Hz"]] },
-      { title: "Performance", rows: [["Chipset", "Snapdragon 8 Elite for Galaxy"], ["RAM", "12GB"], ["Storage", "128GB / 256GB"]] },
+      { title: "Performance", rows: [["Chipset", "Snapdragon 8 Elite for Galaxy"], ["RAM", "12GB"], ["Storage", "128GB / 256GB / 512GB"]] },
       { title: "Camera", rows: [["Main", "50MP"], ["Ultra-wide", "12MP"], ["Telephoto", "10MP, 3× optical"], ["Front", "12MP"]] },
       { title: "Battery", rows: [["Capacity", "4,000 mAh"], ["Wired charging", "25W"], ["Wireless", "15W"]] },
       { title: "Body", rows: [["Weight", "162 g"], ["Water resistance", "IP68"]] },
@@ -225,7 +227,7 @@ const baseDevices: Device[] = [
       { title: "Performance", rows: [["Chipset", "Snapdragon 8 Elite"], ["RAM", "12GB / 16GB"], ["Storage", "256GB / 512GB"]] },
       { title: "Camera", rows: [["Main", "50MP"], ["Ultra-wide", "50MP"], ["Telephoto", "50MP, 3× periscope"], ["Front", "32MP"]] },
       { title: "Battery", rows: [["Capacity", "6,000 mAh"], ["Wired charging", "100W (80W in US)"], ["Wireless", "50W"]] },
-      { title: "Body", rows: [["Weight", "210 g"], ["Water resistance", "IP68 / IP69"]] },
+      { title: "Body", rows: [["Weight", "210–213 g, depending on colour"], ["Water resistance", "IP68 / IP69"]] },
       { title: "Software", rows: [["OS at launch", "Android 15, OxygenOS 15"]] },
     ],
     pros: ["Huge 6,000 mAh battery", "Very fast wired and wireless charging", "Top-tier chip for less money"],

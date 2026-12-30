@@ -6,7 +6,6 @@ import { CompareTool } from "@/components/CompareTool";
 import { CompareCard } from "@/components/CompareCard";
 import { Icons, Panel, SectionTitle } from "@/components/Cover";
 import { PageHeader, Stats } from "@/components/PageHeader";
-import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 export const metadata: Metadata = {
@@ -45,7 +44,6 @@ export default function CompareIndex() {
         </div>
       </Panel>
 
-      <LeaderboardAd className="my-0" />
 
       {categories.map((c) => {
         const list = pairs.filter((p) => p.a.category === c.id);
@@ -84,7 +82,6 @@ export default function CompareIndex() {
           </Panel>
         );
       })}
-      <RectangleAd />
       <NativeAd />
     </div>
   );

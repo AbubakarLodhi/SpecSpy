@@ -49,6 +49,7 @@ export function Footer() {
           </p>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
             <Link href="/about" className="hover:text-white">About</Link>
+            <Link href="/editorial-policy" className="hover:text-white">Editorial policy</Link>
             <Link href="/contact" className="hover:text-white">Contact</Link>
             <Link href="/privacy-policy" className="hover:text-white">Privacy</Link>
             <Link href="/terms" className="hover:text-white">Terms</Link>

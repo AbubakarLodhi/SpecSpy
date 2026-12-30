@@ -24,7 +24,7 @@ import { deviceOptions } from "@/lib/options";
 import { DeviceRow, StatusBadge } from "@/components/DeviceCard";
 import { ArticleCard } from "@/components/ArticleCard";
 import { CompareTool } from "@/components/CompareTool";
-import { InContentAd, LeaderboardAd, RectangleAd, SkyscraperAd } from "@/components/ads/AdBanner";
+import { InContentAd, RectangleAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 // Every path is prerendered at build time; opt out of dev-only instant-navigation checks.
@@ -159,7 +159,6 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
         </div>
       </header>
 
-      <LeaderboardAd />
 
       <div className="grid gap-6 lg:grid-cols-[1fr_300px] items-start">
         <div className="min-w-0 space-y-6">
@@ -306,7 +305,6 @@ export default async function SpecPage({ params }: PageProps<"/specs/[slug]">) {
               </div>
             </Panel>
           )}
-          <SkyscraperAd />
         </aside>
       </div>
 

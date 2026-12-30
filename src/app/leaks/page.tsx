@@ -7,7 +7,6 @@ import { DeviceCard } from "@/components/DeviceCard";
 import { Countdown } from "@/components/Countdown";
 import { Badge, Icons, Kicker, Panel, SectionTitle } from "@/components/Cover";
 import { PageHeader, Stats } from "@/components/PageHeader";
-import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 export const metadata: Metadata = {
@@ -38,7 +37,6 @@ export default function LeaksIndex() {
         </div>
       </PageHeader>
 
-      <LeaderboardAd className="my-0" />
 
       {leaks.length ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -81,7 +79,6 @@ export default function LeaksIndex() {
           {recent.map((d) => <DeviceCard key={d.slug} device={d} />)}
         </div>
       </Panel>
-      <RectangleAd />
       <NativeAd />
     </div>
   );

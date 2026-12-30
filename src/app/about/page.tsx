@@ -18,9 +18,19 @@ export default function About() {
       </p>
       <h2>How we work</h2>
       <ul>
-        <li><strong>Specs</strong> come from official manufacturer pages and press releases. We update them when brands change them.</li>
+        <li><strong>Specs</strong> are checked against the manufacturer&apos;s own pages and press releases wherever they are published. When a maker does not publish a figure, we say so.</li>
         <li><strong>Leaks and rumors</strong> are always labelled as <em>rumor</em>, <em>likely</em> or <em>confirmed</em>, and we link the original source.</li>
-        <li><strong>Comparisons and verdicts</strong> are based on the published specifications, so you can see exactly why we say one device beats another.</li>
+        <li><strong>Comparisons and verdicts</strong> are based on the published specifications, so you can see exactly why we say one device beats another. We do not have the devices for hands-on testing, and we say so on those pages.</li>
+        <li><strong>Pakistan prices</strong> name the shop or brand they came from. Converted dollar prices are marked as approximate and leave out PTA tax.</li>
+      </ul>
+      <p>
+        Our <Link href="/editorial-policy">editorial policy</Link> explains our sources, how we use AI tools and how we correct mistakes.
+      </p>
+      <h2>Where to start</h2>
+      <ul>
+        <li><Link href="/news/how-to-register-phone-with-pta-step-by-step">How to register a phone with PTA</Link>, step by step</li>
+        <li><Link href="/news/how-pta-tax-works-imported-phones-pakistan">How PTA tax works</Link> on imported phones</li>
+        <li><Link href="/news/how-to-check-used-phone-before-buying-pakistan">How to check a used phone</Link> before you pay</li>
       </ul>
       <h2>Who we are</h2>
       <p>

@@ -62,7 +62,9 @@ export function AdSlot({ size, className = "", eager = false }: { size: AdSize; 
 
   const src = `/ad-banner.html?${new URLSearchParams({ k: key, w: String(w), h: String(h), b: scriptBase })}`;
   return (
-    <div className={`justify-center ${className || "flex"}`} aria-label="Advertisement">
+    <div className={`justify-center ${className || "flex"}`}>
+      <div className="max-w-full">
+      <p className="mb-1 text-center text-[11px] uppercase tracking-wide text-muted">Advertisement</p>
       <iframe
         ref={frame}
         title="Advertisement"
@@ -75,6 +77,7 @@ export function AdSlot({ size, className = "", eager = false }: { size: AdSize; 
         scrolling="no"
         className="block border-0 shrink-0"
       />
+      </div>
     </div>
   );
 }

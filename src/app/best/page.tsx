@@ -3,7 +3,6 @@ import Link from "next/link";
 import { bestLists } from "@/lib/devices";
 import { Cover } from "@/components/Cover";
 import { PageHeader, Stats } from "@/components/PageHeader";
-import { LeaderboardAd, RectangleAd } from "@/components/ads/AdBanner";
 import { NativeAd } from "@/components/ads/NativeAd";
 
 export const metadata: Metadata = {
@@ -23,7 +22,6 @@ export default function BestIndex() {
       >
         <Stats items={[["guides", bestLists.length]]} />
       </PageHeader>
-      <LeaderboardAd />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {bestLists.map((b) => {
           const picks = b.pick();
@@ -50,7 +48,6 @@ export default function BestIndex() {
           );
         })}
       </div>
-      <RectangleAd />
       <NativeAd />
     </div>
   );

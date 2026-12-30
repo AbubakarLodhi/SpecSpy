@@ -3,8 +3,6 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { preconnect } from "react-dom";
 import { adsConfig } from "@/config/ads";
-import { LeaderboardAd } from "@/components/ads/AdBanner";
-import { MobileAnchorAd, SideRailAds } from "@/components/ads/SiteAds";
 import { Inter, Poppins, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -81,16 +79,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         <CurrencyProvider rates={rates}>
         <Header />
-        <div className="mx-auto w-full max-w-7xl px-4">
-          <LeaderboardAd className="mt-4 mb-0" eager />
-        </div>
         <main className="flex-1">{children}</main>
-        <div className="mx-auto w-full max-w-7xl px-4">
-          <LeaderboardAd className="mt-2 mb-8" />
-        </div>
         <Footer />
-        <SideRailAds />
-        <MobileAnchorAd />
         <Motion />
         <JsonLd
           data={{
